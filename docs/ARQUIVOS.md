@@ -40,7 +40,8 @@ N05-ats-diff/
 │       │   ├── texto.py
 │       │   └── vocabulario.py
 │       ├── __init__.py
-│       └── cli.py
+│       ├── cli.py
+│       └── erros.py
 ├── tests/
 │   ├── __init__.py
 │   ├── conftest.py
@@ -50,6 +51,7 @@ N05-ats-diff/
 │   ├── test_cobertura.py
 │   ├── test_ruido.py
 │   ├── test_fases_seguintes.py
+│   ├── test_leitor.py
 │   ├── test_texto.py
 │   └── test_vocabulario.py
 ├── vocabulario/
@@ -118,7 +120,8 @@ O pacote: núcleo puro, adaptadores de leitura e CLI.
 | Arquivo | O que é e por que existe |
 |---|---|
 | `__init__.py` | Marca o pacote e fixa a versão exposta. |
-| `cli.py` | A CLI: `comparar` (tabela ou JSON) e `termos` para conferir a extração (RF-06). |
+| `cli.py` | A CLI: `comparar` (tabela ou JSON) e `termos` para conferir a extração (RF-06), com a fronteira que transforma erro de uso numa linha em vez de rastro de pilha. |
+| `erros.py` | O tipo-raiz `ErroDeUso`: problema no que foi dado à ferramenta, não defeito dela. A CLI captura ele, e não uma lista de subclasses, para que leitor novo não exija editar a fronteira. |
 
 ### `src/ats_diff/adaptadores/`
 
@@ -155,6 +158,7 @@ Testes. O núcleo é testado com textos escritos na própria asserção (RNF-01,
 | `test_cli.py` | Especificação da CLI: `comparar` em tabela e JSON e `termos` (RF-06). |
 | `test_cobertura.py` | Especificação do relatório: cobertura, lacuna, prioridade e o efeito do vocabulário (RF-05, cenários C3 a C5). |
 | `test_fases_seguintes.py` | Especificação executável das fases 2 a 4: PDF e docx, correspondência por significado e histórico. Pendente. |
+| `test_leitor.py` | Especificação do adaptador de leitura: despacho por extensão, formatos aceitos vindos da tabela e um erro nomeado por causa provável. |
 | `test_ruido.py` | Especificação do ruído de anúncio: descarte na extração, janela de inspeção, categoria e a precedência do vocabulário (ADR 0005). |
 | `test_texto.py` | Especificação da normalização, da chave de comparação e da extração — inclusive o que a chave deliberadamente NÃO tenta fazer (RF-01 a RF-03, cenários C1 e C2). |
 | `test_vocabulario.py` | Especificação do vocabulário: termo em grupo colapsa no canônico, termo fora fica como está (RF-04). |

@@ -40,6 +40,9 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
+# N818 quer sufixo "Error" no nome de exceção. Os nomes de domínio deste projeto
+# são em português, e "ErroDeUsoError" seria pior que a regra que ela protege.
+ignore = ["N818"]
 
 [tool.mypy]
 python_version = "3.12"

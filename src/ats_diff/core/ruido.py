@@ -17,17 +17,21 @@ from collections.abc import Iterable, Sequence
 
 from ats_diff.core.texto import chave, palavras_cruas
 from ats_diff.core.vocabulario import Vocabulario
+from ats_diff.erros import ErroDeUso
 
 SEM_CATEGORIA = "sem categoria"
 
 
-class EntradaDeRuidoInvalida(ValueError):  # noqa: N818 — nomes do domínio são em português
+class EntradaDeRuidoInvalida(ErroDeUso):
     """Entrada de ruído que não é uma palavra só.
 
     O descarte acontece palavra a palavra, durante a extração (decisão Q13), então
     uma entrada de duas palavras nunca casaria com nada. Falhar alto na carga é
     melhor que ignorar em silêncio: o arquivo é editado à mão e o erro é de quem
     editou agora, não de quem for depurar o relatório daqui a três vagas.
+
+    É `ErroDeUso` porque quem conserta é quem editou o `ruido.yaml`: a CLI mostra
+    a mensagem e para, sem rastro de pilha.
     """
 
 

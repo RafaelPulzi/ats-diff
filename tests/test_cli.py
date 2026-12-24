@@ -55,6 +55,60 @@ def test_extensao_desconhecida_falha_com_mensagem(tmp_path: Path) -> None:
     estranho.write_text("x", encoding="utf-8")
     resultado = executor.invoke(app, ["termos", "--arquivo", str(estranho)])
     assert resultado.exit_code != 0
+    assert "formatos aceitos" in resultado.stdout
+    assert nao_tem_rastro_de_pilha(resultado.stdout)
+
+
+def nao_tem_rastro_de_pilha(saida: str) -> bool:
+    """Erro de uso sai como frase. Rastro de pilha é defeito do programa."""
+    return "Traceback" not in saida and "Error" not in saida
+
+
+def test_arquivo_inexistente_falha_com_mensagem(tmp_path: Path) -> None:
+    resultado = executor.invoke(app, ["termos", "--arquivo", str(tmp_path / "sumido.md")])
+    assert resultado.exit_code != 0
+    assert "não existe" in resultado.stdout
+    assert nao_tem_rastro_de_pilha(resultado.stdout)
+
+
+def test_ruido_invalido_aponta_a_causa(tmp_path: Path) -> None:
+    """O caso que motivou a fronteira: `off` sem aspas dava cinco quadros de pilha."""
+    _, vaga = escrever(tmp_path)
+    pasta = tmp_path / "vocabulario"
+    pasta.mkdir()
+    (pasta / "ruido.yaml").write_text(
+        "ruido:\n  - categoria: beneficio\n    termos:\n      - off\n", encoding="utf-8"
+    )
+    resultado = executor.invoke(
+        app, ["termos", "--arquivo", str(vaga), "--vocabulario", str(pasta)]
+    )
+    assert resultado.exit_code != 0
+    assert "aspas" in resultado.stdout
+    assert nao_tem_rastro_de_pilha(resultado.stdout)
+
+
+def test_vocabulario_malformado_aponta_a_causa(tmp_path: Path) -> None:
+    _, vaga = escrever(tmp_path)
+    pasta = tmp_path / "vocabulario"
+    pasta.mkdir()
+    (pasta / "tecnologias.yaml").write_text("grupos: [: :", encoding="utf-8")
+    resultado = executor.invoke(
+        app, ["termos", "--arquivo", str(vaga), "--vocabulario", str(pasta)]
+    )
+    assert resultado.exit_code != 0
+    assert "YAML" in resultado.stdout
+    assert nao_tem_rastro_de_pilha(resultado.stdout)
+
+
+def test_comparar_tambem_tem_fronteira_de_erro(tmp_path: Path) -> None:
+    """A fronteira vale para os dois comandos, não só para `termos`."""
+    curriculo, _ = escrever(tmp_path)
+    resultado = executor.invoke(
+        app, ["comparar", "--curriculo", str(curriculo), "--vaga", str(tmp_path / "sumida.txt")]
+    )
+    assert resultado.exit_code != 0
+    assert "não existe" in resultado.stdout
+    assert nao_tem_rastro_de_pilha(resultado.stdout)
 
 
 def test_termos_com_ruido_mostra_o_descarte_e_a_categoria(tmp_path: Path) -> None:

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Iterator
+from contextlib import contextmanager
 from enum import StrEnum
 from pathlib import Path
 from typing import Annotated
@@ -25,13 +27,33 @@ from ats_diff.core import (
     palavras_descartadas,
 )
 from ats_diff.core.vocabulario import Vocabulario
+from ats_diff.erros import ErroDeUso
 
 app = typer.Typer(help="Compara currículo com vaga e aponta o que falta.", no_args_is_help=True)
 console = Console()
 
 PASTA_DE_VOCABULARIO = Path("vocabulario")
 CORES = {Prioridade.ALTA: "red", Prioridade.MEDIA: "yellow", Prioridade.BAIXA: "dim"}
+SAIDA_DE_ERRO = 1
 TERMOS_MOSTRADOS = 40
+
+
+@contextmanager
+def fronteira_de_erro() -> Iterator[None]:
+    """Transforma erro de uso numa linha e num código de saída.
+
+    Erro de uso é problema no arquivo ou na configuração que a pessoa escreveu, e
+    a resposta certa é uma frase dizendo o que fazer. Qualquer outra exceção é
+    defeito do programa, e aí o rastro de pilha é informação útil: essa sobe.
+
+    Captura o tipo-raiz `ErroDeUso`, e não uma lista de subclasses, para que leitor
+    novo e validação nova não exijam edição aqui.
+    """
+    try:
+        yield
+    except ErroDeUso as erro:
+        console.print(f"[red]erro:[/] {erro}")
+        raise typer.Exit(SAIDA_DE_ERRO) from None
 
 
 class Formato(StrEnum):
@@ -57,8 +79,9 @@ def comparar_arquivos(
     ] = PASTA_DE_VOCABULARIO,
 ) -> None:
     """Compara e mostra cobertura e lacunas (RF-05, RF-06)."""
-    grupos, ruido = _carregar(vocabulario)
-    relatorio = comparar(ler_texto(curriculo), ler_texto(vaga), grupos, ruido)
+    with fronteira_de_erro():
+        grupos, ruido = _carregar(vocabulario)
+        relatorio = comparar(ler_texto(curriculo), ler_texto(vaga), grupos, ruido)
 
     if formato is Formato.JSON:
         console.print_json(json.dumps(_como_json(relatorio), ensure_ascii=False))
@@ -106,9 +129,10 @@ def termos(
     ADR 0005: sem essa janela, o arquivo de ruído viraria caixa-preta, e é no
     que ela mostra que o arquivo cresce.
     """
-    grupos, ruido = _carregar(vocabulario)
-    ruido = ruido.sem_os_conflitos(grupos)
-    texto = ler_texto(arquivo)
+    with fronteira_de_erro():
+        grupos, ruido = _carregar(vocabulario)
+        ruido = ruido.sem_os_conflitos(grupos)
+        texto = ler_texto(arquivo)
 
     como_escrito = formas_de(texto, ruido)
     tabela = Table(title=f"Termos extraídos de {arquivo.name}")
