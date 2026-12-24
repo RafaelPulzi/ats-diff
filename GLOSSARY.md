@@ -90,3 +90,9 @@ A fração das citações da vaga que o currículo cobre, em porcentagem — pon
 por citação, não por contagem de termo, e calculada depois do descarte de ruído.
 Contar termo tratava `wellhub` e `bigquery` como iguais.
 _Evitar_: match, aderência, compatibilidade, score, nota, fit.
+
+**Extração vazia**:
+Um arquivo que abriu sem erro e do qual não saiu texto nenhum. Não é um
+documento em branco a ser comparado: é uma extração que falhou, e por isso é
+erro, nunca uma cobertura de 100% sobre nada.
+_Evitar_: arquivo vazio, documento em branco, sem conteúdo.

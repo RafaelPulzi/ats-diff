@@ -52,6 +52,7 @@ N05-ats-diff/
 │   ├── test_cli.py
 │   ├── test_cobertura.py
 │   ├── test_documentos.py
+│   ├── test_erros_de_leitura.py
 │   ├── test_fases_seguintes.py
 │   ├── test_leitor.py
 │   ├── test_pdf.py
@@ -165,6 +166,7 @@ Testes. O núcleo é testado com textos escritos na própria asserção (RNF-01,
 | `test_cli.py` | Especificação da CLI: `comparar` em tabela e JSON e `termos` (RF-06). |
 | `test_cobertura.py` | Especificação do relatório: cobertura, lacuna, prioridade e o efeito do vocabulário (RF-05, cenários C3 a C5). |
 | `test_documentos.py` | Especificação da leitura de `.docx`: ordem do documento, tabela, tabela aninhada, cabeçalho de fora e dependência ausente. Fixtures geradas em tempo de execução (RNF-03). |
+| `test_erros_de_leitura.py` | A garantia de que nada sem texto vira relatório: PDF digitalizado, PDF com senha, `.doc` renomeado, arquivo truncado. Cobertura de 100% sobre nada é pior que um erro. |
 | `test_pdf.py` | Especificação da leitura de PDF de uma coluna: várias páginas na ordem, adjacência preservada, espaçamento irregular que não altera os termos, e PDF que não abre. |
 | `pdf_minimo.py` | Escreve um PDF mínimo à mão, para a fixture nascer em tempo de execução sem dependência de geração (RNF-03, e o `.gitignore` proíbe `*.pdf`). Não é código de produção. |
 | `test_fases_seguintes.py` | Especificação executável das fases 3 e 4: correspondência por significado e histórico entre versões. Pendente. |

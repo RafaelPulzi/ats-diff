@@ -31,6 +31,25 @@ class DependenciaAusente(ErroDeLeitura):
     """O formato é conhecido, mas a biblioteca que o lê não está instalada."""
 
 
+class ExtracaoVazia(ErroDeLeitura):
+    """O arquivo abriu, mas não saiu texto nenhum dele.
+
+    É o erro que impede a pior saída possível da ferramenta: **100% de cobertura
+    sobre nada**. Um currículo que não produz termo algum não é um currículo em
+    branco a ser comparado; é uma extração que falhou, e seguir adiante com ela
+    daria um relatório confiante e falso.
+    """
+
+
+class ProtegidoPorSenha(ErroDeLeitura):
+    """O arquivo exige senha para abrir, e a ferramenta não pede senha.
+
+    Separado de `ExtracaoVazia` porque o conserto é outro e é simples: salvar uma
+    cópia sem proteção. Dizer "não saiu texto" aqui mandaria a pessoa procurar um
+    problema que não existe.
+    """
+
+
 class VocabularioInvalido(ErroDeUso):
     """O YAML de vocabulário ou de ruído não pôde ser lido.
 

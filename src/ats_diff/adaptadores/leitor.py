@@ -16,6 +16,7 @@ import yaml
 from ats_diff.adaptadores.documentos import ler_docx, ler_pdf
 from ats_diff.adaptadores.erros import (
     ArquivoNaoEncontrado,
+    ExtracaoVazia,
     FormatoDesconhecido,
     VocabularioInvalido,
 )
@@ -52,16 +53,47 @@ def formatos_aceitos() -> str:
     return ", ".join(sorted(extensao or "sem extensão" for extensao in LEITORES))
 
 
+# Extensão → o que provavelmente aconteceu quando o arquivo abriu e não saiu
+# texto. A frase é por formato porque o conserto é por formato: num PDF sem
+# camada de texto a pessoa precisa de OCR ou do arquivo original; num `.docx`
+# vazio ela abriu o arquivo errado.
+DIAGNOSTICO_DE_VAZIO: dict[str, str] = {
+    ".pdf": (
+        "o PDF não tem camada de texto — provavelmente é digitalizado, uma imagem de página. "
+        "A ferramenta não reconhece imagem; use o arquivo original, ou passe um OCR antes"
+    ),
+    ".docx": (
+        "o .docx abriu, mas não tem texto no corpo. "
+        "Se o conteúdo está em caixa de texto ou imagem, a extração não o alcança"
+    ),
+}
+DIAGNOSTICO_PADRAO = "o arquivo está vazio, ou não é o que a extensão promete"
+
+
 def ler_texto(caminho: Path) -> str:
-    """O texto do documento, qualquer que seja o formato."""
+    """O texto do documento, qualquer que seja o formato.
+
+    Garante, num lugar só, que **nenhum arquivo sem texto segue adiante**. Essa
+    garantia é transversal de propósito: ela não é uma checagem de cada leitor,
+    porque o risco não é de formato nenhum em particular — é da ferramenta
+    inteira relatar cobertura calculada sobre nada, que é a pior saída que ela
+    poderia dar. Erro aqui é melhor que 100% sobre o vazio.
+    """
     if not caminho.is_file():
         raise ArquivoNaoEncontrado(f"não existe arquivo em {str(caminho)!r}")
-    leitor = LEITORES.get(caminho.suffix.lower())
+    extensao = caminho.suffix.lower()
+    leitor = LEITORES.get(extensao)
     if leitor is None:
         raise FormatoDesconhecido(
             f"não sei ler {caminho.suffix!r}; formatos aceitos: {formatos_aceitos()}"
         )
-    return leitor(caminho)
+    texto = leitor(caminho)
+    if not texto.strip():
+        raise ExtracaoVazia(
+            f"não saiu texto de {caminho.name}: "
+            f"{DIAGNOSTICO_DE_VAZIO.get(extensao, DIAGNOSTICO_PADRAO)}"
+        )
+    return texto
 
 
 def carregar_vocabulario(pasta: Path) -> Vocabulario:

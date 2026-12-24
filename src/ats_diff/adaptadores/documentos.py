@@ -13,7 +13,11 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from ats_diff.adaptadores.erros import DependenciaAusente, ErroDeLeitura
+from ats_diff.adaptadores.erros import (
+    DependenciaAusente,
+    ErroDeLeitura,
+    ProtegidoPorSenha,
+)
 
 if TYPE_CHECKING:  # pragma: no cover - só para o verificador de tipos
     from collections.abc import Iterator
@@ -105,8 +109,25 @@ def ler_pdf(caminho: Path) -> str:
     erros_de_pdf = importar("pypdf.errors", "pypdf")
     try:
         leitor = pypdf.PdfReader(str(caminho))
+        _destrancar(leitor, caminho, pypdf.PasswordType.NOT_DECRYPTED)
         return "\n".join(pagina.extract_text() for pagina in leitor.pages)
     except erros_de_pdf.PdfReadError as erro:
         raise ErroDeLeitura(
             f"{caminho.name} não abre como PDF; confira se o arquivo não está corrompido"
         ) from erro
+
+
+def _destrancar(leitor: Any, caminho: Path, nao_destrancado: Any) -> None:
+    """Abre o PDF cifrado quando dá, e recusa quando não dá.
+
+    Nem todo PDF cifrado exige senha para **ler**: é comum um currículo sair do
+    editor com senha de dono, que restringe impressão e cópia mas abre com senha
+    vazia. Recusar todo PDF cifrado rejeitaria esses, que são legítimos; por isso
+    a tentativa com senha vazia vem antes da recusa.
+    """
+    if not leitor.is_encrypted:
+        return
+    if leitor.decrypt("") == nao_destrancado:
+        raise ProtegidoPorSenha(
+            f"{caminho.name} está protegido por senha; salve uma cópia sem senha e tente nela"
+        )
