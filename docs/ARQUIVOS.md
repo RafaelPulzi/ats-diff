@@ -19,6 +19,10 @@ N05-ats-diff/
 │   │   ├── 0003-aponta-lacuna-nao-escreve-curriculo.md
 │   │   ├── 0004-sem-stemmer.md
 │   │   └── 0005-ruido-de-anuncio-versionado.md
+│   ├── agents/
+│   │   ├── domain.md
+│   │   ├── issue-tracker.md
+│   │   └── triage-labels.md
 │   ├── ARQUITETURA.md
 │   ├── ARQUIVOS.md
 │   ├── LEVANTAMENTO.md
@@ -84,6 +88,18 @@ N05-ats-diff/
 | `ARQUIVOS.md` | Este mapa. Explica cada arquivo e pasta do repositório; todo arquivo novo entra aqui no mesmo commit. |
 | `LEVANTAMENTO.md` | Inventário: ferramentas, modelo local, conhecimento por fase, riscos e custos. |
 | `PASSO-A-PASSO.md` | Plano de execução em fases, com comandos, critério de pronto e commits sugeridos. |
+
+### `docs/agents/`
+
+Configuração que as skills de engenharia leem antes de agir: onde ficam as issues,
+qual o vocabulário de triagem e onde mora o domínio. Gerado por
+`/setup-matt-pocock-skills`; editável à mão depois.
+
+| Arquivo | O que é e por que existe |
+|---|---|
+| `domain.md` | Diz às skills para ler `GLOSSARY.md` e as ADRs antes de explorar, e para usar o vocabulário do glossário na saída. |
+| `issue-tracker.md` | Diz que as issues vivem nas GitHub Issues deste repositório, e os comandos `gh` de cada operação. |
+| `triage-labels.md` | Mapeia os cinco papéis canônicos de triagem para os rótulos usados aqui — que são os mesmos nomes. |
 
 ### `docs/adr/`
 

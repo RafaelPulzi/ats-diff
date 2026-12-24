@@ -17,6 +17,20 @@
 - Arquivo novo → `docs/ARQUIVOS.md`. Sinônimo novo ou ruído novo → com o motivo, em `vocabulario/`. Decisão → ADR. Termo do domínio → `GLOSSARY.md`.
 - Fase concluída → caixas do PASSO-A-PASSO e a linha "fase atual" acima.
 
+## Agent skills
+
+### Issue tracker
+
+Issues e specs vivem nas GitHub Issues de `RafaelPulzi/ats-diff`, pelo `gh` CLI. Ver `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Os cinco rótulos canônicos, com o nome igual ao papel: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. Ver `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Contexto único: `GLOSSARY.md` e `docs/adr/` na raiz. Ver `docs/agents/domain.md`.
+
 ## Nunca
 
 - Commitar currículo ou vaga real.
