@@ -1,0 +1,85 @@
+"""Leitura de documento: `.docx` (RF-07, Fase 2).
+
+Mora fora de `leitor.py` para que o despacho continue sendo uma tabela curta, e
+não o depósito de todo formato que a ferramenta vier a ler.
+
+**A importação é tardia, dentro da função.** A dependência é um extra opcional, e
+importar no topo faria `ats-diff termos --arquivo cv.md` falhar por falta de uma
+biblioteca que aquele comando não usa.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
+
+from ats_diff.adaptadores.erros import DependenciaAusente, ErroDeLeitura
+
+if TYPE_CHECKING:  # pragma: no cover - só para o verificador de tipos
+    from collections.abc import Iterator
+
+EXTRA_DE_DOCUMENTOS = "documentos"
+
+
+def importar(modulo: str, pacote: str) -> Any:
+    """Importa a dependência opcional, ou diz como instalá-la.
+
+    Traduzir o `ImportError` aqui é o que separa "faltou instalar o extra", que a
+    pessoa conserta num comando, de um rastro de pilha sobre um módulo cujo nome
+    ela nunca viu.
+    """
+    try:
+        return __import__(modulo, fromlist=["_"])
+    except ImportError as erro:
+        raise DependenciaAusente(
+            f"ler este formato precisa de {pacote}; instale com"
+            f' `uv sync --extra {EXTRA_DE_DOCUMENTOS}`'
+        ) from erro
+
+
+def ler_docx(caminho: Path) -> str:
+    """O texto do `.docx`, na ordem do documento.
+
+    Entram parágrafo, item de lista — que é parágrafo com estilo — e o texto das
+    tabelas: a seção de habilidades de muito currículo é uma tabela, e deixá-la de
+    fora perderia metade dos termos técnicos.
+
+    Cabeçalho e rodapé ficam de fora, e de graça: eles vivem em `section.header` e
+    `section.footer`, fora do corpo que esta função percorre. Incluí-los faria o
+    telefone repetido em toda página inflar a contagem de citações e, com ela, a
+    prioridade.
+    """
+    docx = importar("docx", "python-docx")
+    excecoes = importar("docx.opc.exceptions", "python-docx")
+    try:
+        documento = docx.Document(str(caminho))
+        return "\n".join(_blocos_de(documento.element.body))
+    except excecoes.PackageNotFoundError as erro:
+        raise ErroDeLeitura(
+            f"{caminho.name} não abre como .docx; confira se não é um .doc antigo renomeado"
+        ) from erro
+
+
+def _blocos_de(elemento: Any) -> Iterator[str]:
+    """Percorre o XML na ordem em que ele aparece.
+
+    Percorrer o XML, e não `documento.paragraphs` seguido de `documento.tables`, é
+    o que preserva a ordem: aquelas duas coleções entregam todos os parágrafos e
+    depois todas as tabelas, o que embaralharia o currículo e destruiria a
+    adjacência de que as expressões de duas e três palavras dependem.
+    """
+    from docx.oxml.table import CT_Tbl
+    from docx.oxml.text.paragraph import CT_P
+    from docx.table import Table
+    from docx.text.paragraph import Paragraph
+
+    for filho in elemento.iterchildren():
+        if isinstance(filho, CT_P):
+            texto = Paragraph(filho, elemento).text.strip()
+            if texto:
+                yield texto
+        elif isinstance(filho, CT_Tbl):
+            for linha in Table(filho, elemento).rows:
+                for celula in linha.cells:
+                    # Célula pode conter tabela aninhada; a recursão cobre isso.
+                    yield from _blocos_de(celula._element)

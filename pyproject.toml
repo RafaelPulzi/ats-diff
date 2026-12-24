@@ -20,7 +20,10 @@ documentos = [
 ats-diff = "ats_diff.cli:app"
 
 [dependency-groups]
+# O extra `documentos` entra no grupo de desenvolvimento porque a suíte precisa
+# ler PDF e .docx de verdade. Para quem só usa a ferramenta ele segue opcional.
 dev = [
+    "ats-diff[documentos]",
     "pytest>=9.1",
     "ruff>=0.17",
     "mypy>=2.4",

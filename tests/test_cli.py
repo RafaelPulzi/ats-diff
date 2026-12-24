@@ -137,3 +137,42 @@ def test_json_traz_as_citacoes_alem_da_contagem_de_termo(tmp_path: Path) -> None
     carga = json.loads(resultado.stdout)
     assert carga["citacoes_da_vaga"] >= carga["termos_da_vaga"]
     assert carga["citacoes_cobertas"] <= carga["citacoes_da_vaga"]
+
+
+def test_comparar_aceita_docx_nos_dois_lados(tmp_path: Path) -> None:
+    """O que o ticket entrega, visto de fora: apontar para o arquivo que já existe."""
+    from tests.test_documentos import escrever_docx
+
+    curriculo = escrever_docx(
+        tmp_path / "cv.docx", paragrafos=["Trabalhei com python e kubernetes"]
+    )
+    vaga = escrever_docx(
+        tmp_path / "vaga.docx",
+        paragrafos=["Buscamos kubernetes, kubernetes e kubernetes"],
+        tabela=[["Desejável", "observabilidade"]],
+    )
+    resultado = executor.invoke(
+        app,
+        ["comparar", "--curriculo", str(curriculo), "--vaga", str(vaga), "--formato", "json"],
+    )
+    assert resultado.exit_code == 0
+    carga = json.loads(resultado.stdout)
+    termos = {lacuna["termo"] for lacuna in carga["lacunas"]}
+    assert "observabilidade" in termos, "o termo da tabela da vaga tem que virar lacuna"
+    assert "kubernetes" not in termos, "o currículo diz kubernetes"
+
+
+def test_termos_aceita_docx(tmp_path: Path) -> None:
+    from tests.test_documentos import escrever_docx
+
+    arquivo = escrever_docx(tmp_path / "cv.docx", paragrafos=["pipelines em databricks"])
+    resultado = executor.invoke(app, ["termos", "--arquivo", str(arquivo)])
+    assert resultado.exit_code == 0
+    assert "databricks" in resultado.stdout
+
+
+def test_docx_aparece_nos_formatos_aceitos(tmp_path: Path) -> None:
+    estranho = tmp_path / "cv.odt"
+    estranho.write_text("x", encoding="utf-8")
+    resultado = executor.invoke(app, ["termos", "--arquivo", str(estranho)])
+    assert ".docx" in resultado.stdout

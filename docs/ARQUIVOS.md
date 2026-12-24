@@ -31,6 +31,8 @@ N05-ats-diff/
 │   └── ats_diff/
 │       ├── adaptadores/
 │       │   ├── __init__.py
+│       │   ├── documentos.py
+│       │   ├── erros.py
 │       │   ├── leitor.py
 │       │   └── semantica.py
 │       ├── core/
@@ -49,6 +51,7 @@ N05-ats-diff/
 │   ├── test_calibracao.py
 │   ├── test_cli.py
 │   ├── test_cobertura.py
+│   ├── test_documentos.py
 │   ├── test_ruido.py
 │   ├── test_fases_seguintes.py
 │   ├── test_leitor.py
@@ -157,6 +160,7 @@ Testes. O núcleo é testado com textos escritos na própria asserção (RNF-01,
 | `test_arquitetura.py` | Trava duas regras: núcleo sem I/O (RNF-01) e nenhum cliente HTTP no projeto (RNF-02, ADR 0002). |
 | `test_cli.py` | Especificação da CLI: `comparar` em tabela e JSON e `termos` (RF-06). |
 | `test_cobertura.py` | Especificação do relatório: cobertura, lacuna, prioridade e o efeito do vocabulário (RF-05, cenários C3 a C5). |
+| `test_documentos.py` | Especificação da leitura de `.docx`: ordem do documento, tabela, tabela aninhada, cabeçalho de fora e dependência ausente. Fixtures geradas em tempo de execução (RNF-03). |
 | `test_fases_seguintes.py` | Especificação executável das fases 2 a 4: PDF e docx, correspondência por significado e histórico. Pendente. |
 | `test_leitor.py` | Especificação do adaptador de leitura: despacho por extensão, formatos aceitos vindos da tabela e um erro nomeado por causa provável. |
 | `test_ruido.py` | Especificação do ruído de anúncio: descarte na extração, janela de inspeção, categoria e a precedência do vocabulário (ADR 0005). |

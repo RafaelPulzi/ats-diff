@@ -10,11 +10,6 @@ def test_le_pdf() -> None:
     raise AssertionError("Fase 2")
 
 
-@pendente(2, "ler currículo em .docx (RF-07)")
-def test_le_docx() -> None:
-    raise AssertionError("Fase 2")
-
-
 @pendente(3, "embeddings locais sugerem par de sinônimo não declarado (RF-08)")
 def test_sugere_grupo_de_sinonimo() -> None:
     raise AssertionError("Fase 3")

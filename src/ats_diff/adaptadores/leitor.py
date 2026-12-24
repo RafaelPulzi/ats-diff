@@ -13,31 +13,16 @@ from typing import Any
 
 import yaml
 
+from ats_diff.adaptadores.documentos import ler_docx
+from ats_diff.adaptadores.erros import (
+    ArquivoNaoEncontrado,
+    FormatoDesconhecido,
+    VocabularioInvalido,
+)
 from ats_diff.core.ruido import SEM_CATEGORIA, Ruido
 from ats_diff.core.vocabulario import Vocabulario
-from ats_diff.erros import ErroDeUso
 
 ARQUIVO_DE_RUIDO = "ruido.yaml"
-
-
-class ErroDeLeitura(ErroDeUso):
-    """Não deu para obter texto do arquivo."""
-
-
-class ArquivoNaoEncontrado(ErroDeLeitura):
-    """O caminho não existe, ou não é arquivo."""
-
-
-class FormatoDesconhecido(ErroDeLeitura):
-    """A extensão não tem leitor registrado em `LEITORES`."""
-
-
-class VocabularioInvalido(ErroDeUso):
-    """O YAML de vocabulário ou de ruído não pôde ser lido.
-
-    Separado de `ErroDeLeitura` porque o conserto é outro: aqui o arquivo é da
-    ferramenta, e a pessoa edita; lá o arquivo é dela, e ela escolhe outro.
-    """
 
 
 def _ler_texto_simples(caminho: Path) -> str:
@@ -53,6 +38,7 @@ LEITORES: dict[str, Callable[[Path], str]] = {
     ".txt": _ler_texto_simples,
     ".md": _ler_texto_simples,
     ".markdown": _ler_texto_simples,
+    ".docx": ler_docx,
 }
 
 
