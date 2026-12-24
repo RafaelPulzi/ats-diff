@@ -52,9 +52,11 @@ N05-ats-diff/
 │   ├── test_cli.py
 │   ├── test_cobertura.py
 │   ├── test_documentos.py
-│   ├── test_ruido.py
 │   ├── test_fases_seguintes.py
 │   ├── test_leitor.py
+│   ├── test_pdf.py
+│   ├── test_ruido.py
+│   ├── pdf_minimo.py
 │   ├── test_texto.py
 │   └── test_vocabulario.py
 ├── vocabulario/
@@ -133,7 +135,9 @@ Adaptadores: leitura de arquivo e, na Fase 3, embeddings locais. Só aqui entra 
 | Arquivo | O que é e por que existe |
 |---|---|
 | `__init__.py` | Marca o pacote de adaptadores. |
-| `leitor.py` | Lê texto, markdown e, na Fase 2, PDF e docx; e carrega os dois vocabulários do YAML — sinônimos e ruído. |
+| `documentos.py` | Lê `.docx` e PDF, com importação tardia da dependência opcional. Fora de `leitor.py` para o despacho continuar sendo uma tabela curta. |
+| `erros.py` | Os erros dos adaptadores, nomeados pela causa provável. Todos descendem de `ErroDeUso`. |
+| `leitor.py` | Despacha por extensão — texto, markdown, `.docx` e PDF — e carrega os dois vocabulários do YAML, sinônimos e ruído. |
 | `semantica.py` | Correspondência por significado com embeddings locais pelo Ollama (RF-08). Fase 3. |
 
 ### `src/ats_diff/core/`
@@ -161,7 +165,9 @@ Testes. O núcleo é testado com textos escritos na própria asserção (RNF-01,
 | `test_cli.py` | Especificação da CLI: `comparar` em tabela e JSON e `termos` (RF-06). |
 | `test_cobertura.py` | Especificação do relatório: cobertura, lacuna, prioridade e o efeito do vocabulário (RF-05, cenários C3 a C5). |
 | `test_documentos.py` | Especificação da leitura de `.docx`: ordem do documento, tabela, tabela aninhada, cabeçalho de fora e dependência ausente. Fixtures geradas em tempo de execução (RNF-03). |
-| `test_fases_seguintes.py` | Especificação executável das fases 2 a 4: PDF e docx, correspondência por significado e histórico. Pendente. |
+| `test_pdf.py` | Especificação da leitura de PDF de uma coluna: várias páginas na ordem, adjacência preservada, espaçamento irregular que não altera os termos, e PDF que não abre. |
+| `pdf_minimo.py` | Escreve um PDF mínimo à mão, para a fixture nascer em tempo de execução sem dependência de geração (RNF-03, e o `.gitignore` proíbe `*.pdf`). Não é código de produção. |
+| `test_fases_seguintes.py` | Especificação executável das fases 3 e 4: correspondência por significado e histórico entre versões. Pendente. |
 | `test_leitor.py` | Especificação do adaptador de leitura: despacho por extensão, formatos aceitos vindos da tabela e um erro nomeado por causa provável. |
 | `test_ruido.py` | Especificação do ruído de anúncio: descarte na extração, janela de inspeção, categoria e a precedência do vocabulário (ADR 0005). |
 | `test_texto.py` | Especificação da normalização, da chave de comparação e da extração — inclusive o que a chave deliberadamente NÃO tenta fazer (RF-01 a RF-03, cenários C1 e C2). |

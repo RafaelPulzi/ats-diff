@@ -1,13 +1,8 @@
-"""O que as fases 2 a 4 têm que provar (RF-07 a RF-09)."""
+"""O que as fases 3 e 4 têm que provar (RF-08 e RF-09)."""
 
 from __future__ import annotations
 
 from tests.conftest import pendente
-
-
-@pendente(2, "ler currículo em PDF preservando a ordem do texto (RF-07)")
-def test_le_pdf() -> None:
-    raise AssertionError("Fase 2")
 
 
 @pendente(3, "embeddings locais sugerem par de sinônimo não declarado (RF-08)")

@@ -13,7 +13,7 @@ from typing import Any
 
 import yaml
 
-from ats_diff.adaptadores.documentos import ler_docx
+from ats_diff.adaptadores.documentos import ler_docx, ler_pdf
 from ats_diff.adaptadores.erros import (
     ArquivoNaoEncontrado,
     FormatoDesconhecido,
@@ -39,6 +39,7 @@ LEITORES: dict[str, Callable[[Path], str]] = {
     ".md": _ler_texto_simples,
     ".markdown": _ler_texto_simples,
     ".docx": ler_docx,
+    ".pdf": ler_pdf,
 }
 
 

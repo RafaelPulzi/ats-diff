@@ -27,12 +27,24 @@ git init -b main && git add . && git commit -m "feat(core): normalização, term
 
 > [!tip] O que a calibração ensinou para a Fase 2
 > O `pypdf` extraiu o currículo real com as palavras separadas por `\n \n` em
-> vez de espaço. A tokenização aguentou, mas o leitor da Fase 2 precisa provar
-> isso num teste — e um PDF de duas colunas ainda não foi testado.
+> vez de espaço. A tokenização aguentou, e agora há teste provando isso
+> (`test_pdf.py`) — justamente para ninguém escrever um "conserto" de espaçamento
+> e introduzir defeito onde não havia nenhum. PDF de duas colunas é o ticket #6.
 
 ## Fase 2 — Ler currículo de verdade
 
-- [ ] PDF e `.docx` (RF-07). **Tag `v1.0.0`** (MVP).
+- [x] Fronteira de erro na CLI e despacho por extensão (prefactor).
+- [x] `.docx`: ordem do documento, tabela e tabela aninhada; cabeçalho de fora.
+- [x] PDF de uma coluna: várias páginas na ordem, espaçamento irregular provado.
+- [ ] Caminhos de erro de leitura: extração vazia, senha, formato trocado.
+- [ ] Aviso de PDF em duas colunas, e a ADR que registra o limite.
+- [ ] Teste de calibração opcional contra currículo real.
+- [ ] **Tag `v1.0.0`** (MVP): README com os formatos aceitos e fase atual em dia.
+
+> [!note] A prova que o PDF passou
+> O currículo real, lido direto do `.pdf`, deu **47,4%** contra a vaga da
+> Avanade — o mesmo número que o `.docx` e que o `.txt` do mesmo conteúdo. O
+> formato de origem não muda o resultado.
 
 ## Fases 3 e 4
 

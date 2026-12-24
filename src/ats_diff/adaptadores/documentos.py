@@ -83,3 +83,30 @@ def _blocos_de(elemento: Any) -> Iterator[str]:
                 for celula in linha.cells:
                     # Célula pode conter tabela aninhada; a recursão cobre isso.
                     yield from _blocos_de(celula._element)
+
+
+def ler_pdf(caminho: Path) -> str:
+    """O texto do PDF, página a página, na ordem do documento.
+
+    Uma página por linha de saída, por legibilidade do texto cru que o comando
+    `termos` mostra. A quebra de página **não** vira barreira de adjacência: o
+    documento é uma sequência de tokens, e nem linha, nem parágrafo, nem página
+    separam vizinhos — a mesma regra que `ler_docx` já seguia. Pôr barreira só na
+    página seria divergência, e perderia a frase que continua na página seguinte.
+
+    **Sem reparo de espaçamento.** Na calibração da Fase 1 o `pypdf` devolveu um
+    currículo real com `\\n \\n` entre palavras, e nada quebrou: a tokenização é
+    por expressão regular sobre caracteres de palavra, e a extração de expressão
+    trabalha sobre a sequência de tokens, não sobre o espaçamento. Consertar isso
+    seria introduzir defeito onde não há nenhum; `test_documentos.py` tem o teste
+    que prova a propriedade, justamente para travar esse "conserto".
+    """
+    pypdf = importar("pypdf", "pypdf")
+    erros_de_pdf = importar("pypdf.errors", "pypdf")
+    try:
+        leitor = pypdf.PdfReader(str(caminho))
+        return "\n".join(pagina.extract_text() for pagina in leitor.pages)
+    except erros_de_pdf.PdfReadError as erro:
+        raise ErroDeLeitura(
+            f"{caminho.name} não abre como PDF; confira se o arquivo não está corrompido"
+        ) from erro
