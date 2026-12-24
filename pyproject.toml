@@ -1,0 +1,51 @@
+[project]
+name = "ats-diff"
+version = "0.1.0"
+description = "Compara currículo com vaga e aponta os termos que faltam, por prioridade — tudo local"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.14",
+    "pyyaml>=6.0",
+    "typer>=0.27",
+    "rich>=15.0",
+]
+
+[project.optional-dependencies]
+documentos = [
+    "pypdf>=6.0",
+    "python-docx>=1.2",
+]
+
+[project.scripts]
+ats-diff = "ats_diff.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1",
+    "ruff>=0.17",
+    "mypy>=2.4",
+    "types-pyyaml>=6.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ats_diff"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["pendente: funcionalidade de uma fase futura do PASSO-A-PASSO"]

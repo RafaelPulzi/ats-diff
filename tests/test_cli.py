@@ -1,0 +1,85 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from typer.testing import CliRunner
+
+from ats_diff.cli import app
+
+executor = CliRunner()
+
+VAGA = "kubernetes kubernetes kubernetes e observabilidade observabilidade. terraform."
+CURRICULO = "trabalhei com python e kubernetes"
+
+
+def escrever(pasta: Path) -> tuple[Path, Path]:
+    curriculo = pasta / "cv.md"
+    vaga = pasta / "vaga.txt"
+    curriculo.write_text(CURRICULO, encoding="utf-8")
+    vaga.write_text(VAGA, encoding="utf-8")
+    return curriculo, vaga
+
+
+def test_comparar_mostra_cobertura_e_lacuna(tmp_path: Path) -> None:
+    curriculo, vaga = escrever(tmp_path)
+    resultado = executor.invoke(
+        app, ["comparar", "--curriculo", str(curriculo), "--vaga", str(vaga)]
+    )
+    assert resultado.exit_code == 0
+    assert "cobertura" in resultado.stdout
+    assert "observabilidade" in resultado.stdout
+
+
+def test_saida_json_e_consumivel(tmp_path: Path) -> None:
+    curriculo, vaga = escrever(tmp_path)
+    resultado = executor.invoke(
+        app,
+        ["comparar", "--curriculo", str(curriculo), "--vaga", str(vaga), "--formato", "json"],
+    )
+    carga = json.loads(resultado.stdout)
+    assert 0 <= carga["cobertura"] <= 100
+    assert carga["lacunas"], "a vaga de teste tem termo que o currículo não diz"
+    assert {"termo", "citacoes_na_vaga", "prioridade"} <= set(carga["lacunas"][0])
+
+
+def test_termos_mostra_a_extracao(tmp_path: Path) -> None:
+    _, vaga = escrever(tmp_path)
+    resultado = executor.invoke(app, ["termos", "--arquivo", str(vaga)])
+    assert resultado.exit_code == 0
+    assert "kubernetes" in resultado.stdout
+
+
+def test_extensao_desconhecida_falha_com_mensagem(tmp_path: Path) -> None:
+    estranho = tmp_path / "cv.odt"
+    estranho.write_text("x", encoding="utf-8")
+    resultado = executor.invoke(app, ["termos", "--arquivo", str(estranho)])
+    assert resultado.exit_code != 0
+
+
+def test_termos_com_ruido_mostra_o_descarte_e_a_categoria(tmp_path: Path) -> None:
+    """A janela de inspeção do ADR 0005: sem ela o arquivo de ruído vira caixa-preta."""
+    arquivo = tmp_path / "vaga.txt"
+    arquivo.write_text("desenvolver pipelines com wellhub e kubernetes", encoding="utf-8")
+    resultado = executor.invoke(app, ["termos", "--arquivo", str(arquivo), "--com-ruido"])
+    assert resultado.exit_code == 0
+    assert "desenvolver" in resultado.stdout
+    assert "verbo de anuncio" in resultado.stdout
+
+
+def test_termos_sem_a_opcao_nao_mostra_o_descarte(tmp_path: Path) -> None:
+    arquivo = tmp_path / "vaga.txt"
+    arquivo.write_text("desenvolver pipelines com kubernetes", encoding="utf-8")
+    resultado = executor.invoke(app, ["termos", "--arquivo", str(arquivo)])
+    assert "desenvolver" not in resultado.stdout
+
+
+def test_json_traz_as_citacoes_alem_da_contagem_de_termo(tmp_path: Path) -> None:
+    curriculo, vaga = escrever(tmp_path)
+    resultado = executor.invoke(
+        app,
+        ["comparar", "--curriculo", str(curriculo), "--vaga", str(vaga), "--formato", "json"],
+    )
+    carga = json.loads(resultado.stdout)
+    assert carga["citacoes_da_vaga"] >= carga["termos_da_vaga"]
+    assert carga["citacoes_cobertas"] <= carga["citacoes_da_vaga"]

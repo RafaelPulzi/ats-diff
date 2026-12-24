@@ -1,0 +1,230 @@
+# Ruído de anúncio de vaga (ADR 0005). Uma palavra por entrada.
+#
+# Critério para descartar: **esta palavra distinguiria uma vaga de outra?** Se
+# ela aparece em todo anúncio do mercado, ou se é prosa, benefício ou logística
+# de contrato, ela infla o denominador da cobertura e soterra a lacuna real.
+#
+# Critério para NÃO descartar: se a palavra é conceito de trabalho que alguém
+# pode genuinamente não ter — `arquitetura`, `modelagem`, `governanca`,
+# `ingestao`, `processamento`, `qualidade`, `performance`, `analytics`, `cloud`,
+# `streaming` ficam de fora desta lista de propósito. Lacuna nessas é honesta.
+#
+# Quando um termo daqui também for declarado em `tecnologias.yaml`, o grupo de
+# sinônimo vence e a CLI avisa (decisão Q14).
+#
+# Semeado em 2026-12-24 contra duas vagas reais de engenharia de dados (uma
+# curta e técnica, uma verbosa de consultoria). Cresce uma linha por vaga lida.
+
+ruido:
+  - categoria: verbo de anuncio
+    motivo: >
+      Anúncio em português é escrito no infinitivo ("desenvolver e manter
+      pipelines"). Eram ~25% dos termos extraídos das vagas de calibração, e
+      verbo de atividade não é competência que alguém tenha ou não tenha.
+      Lista curada, não regra morfológica: a regra derrubaria `linear`,
+      `popular` e um dia um nome de tecnologia, em silêncio (decisão Q9).
+    termos:
+      - desenvolver
+      - manter
+      - criar
+      - definir
+      - monitorar
+      - organizar
+      - versionar
+      - publicar
+      - levantar
+      - apresentar
+      - resolver
+      - conversar
+      - projetar
+      - construir
+      - orquestrar
+      - implementar
+      - garantir
+      - aplicar
+      - colaborar
+      - contribuir
+      - otimizar
+      - sustentar
+      - propondo
+      - atuando
+      - atuar
+      - buscar
+      - busca
+      - realizar
+      - participar
+      - trabalhar
+      - entregar
+
+  - categoria: cabecalho de seccao
+    motivo: >
+      Título de bloco do anúncio. Aparece em toda vaga, no mesmo lugar, e nunca
+      é algo que se tenha no currículo.
+    termos:
+      - responsabilidades
+      - requisitos
+      - diferenciais
+      - qualifications
+      - requirements
+      - responsibilities
+      - escolaridade
+      - remuneracao
+      - beneficios
+      - beneficio
+      - informacoes
+      - adicionais
+      - obrigatorios
+      - desejaveis
+      - atribuicoes
+      - descricao
+
+  - categoria: generico de triagem
+    motivo: >
+      Palavra que toda vaga usa e nenhuma distingue. `solucoes` e `vivencia`
+      foram lacuna de prioridade média na calibração sem informar nada.
+    termos:
+      - experiencia
+      - experiencias
+      - conhecimento
+      - conhecimentos
+      - vivencia
+      - solucoes
+      - solucao
+      - perfil
+      - atividades
+      - area
+      - nivel
+      - vaga
+      - vagas
+      - empresa
+      - time
+      - equipe
+      - trabalho
+      - posicao
+      - oportunidade
+      - profissional
+      - candidato
+      - candidatos
+      - necessario
+      - desejavel
+      - solida
+      - avancados
+      - avancado
+      - anteriores
+      - atuacoes
+      - afinidade
+      - indicar
+      - algumas
+      - alguns
+      - novas
+      - novos
+      - parte
+      - saiba
+
+  - categoria: beneficio
+    motivo: >
+      Pacote de benefícios. Não é competência, não entra em currículo e era o
+      maior bloco de ruído da vaga verbosa de calibração.
+    termos:
+      - vale
+      - refeicao
+      - alimentacao
+      - convenio
+      - medico
+      - odontologico
+      - seguro
+      - vida
+      - previdencia
+      - privada
+      - creche
+      - auxilio
+      - combustivel
+      - estacionamento
+      - veiculo
+      - wellhub
+      - gympass
+      - multibeneficios
+      - cartao
+      - treinamentos
+      - mentoria
+      - carreira
+      - bem-estar
+      - sessoes
+      - folga
+      - aniversario
+      - gestacao
+      - maes
+      - pais
+      - kit
+      - avababy
+      - birthday
+      - "off"   # entre aspas: YAML 1.1 lê off/on/yes/no como booleano
+      - participacao
+      - resultados
+      - plr
+
+  - categoria: logistica de contrato
+    motivo: >
+      Modalidade, jornada, salário e local. Informação importante para decidir
+      se você se candidata, irrelevante para saber o que falta no currículo.
+    termos:
+      - hibrido
+      - hibrida
+      - presencial
+      - presenciais
+      - remoto
+      - remotas
+      - integral
+      - contrato
+      - jornada
+      - periodo
+      - salario
+      - semana
+      - dias
+      - dia
+      - mes
+      - modalidade
+      - clt
+      - pj
+      - estagio
+      - junior
+      - pleno
+      - senior
+      - ensino
+      - superior
+      - completo
+      - cargos
+      - gerenciais
+      - consultor
+      - viagens
+      - curtas
+      - reunioes
+      - tempo
+      - combinar
+
+  - categoria: prosa institucional
+    motivo: >
+      Slogan e frase de efeito da empresa ("Together we do what matters").
+      Sobra do texto do anúncio, não do que a vaga pede.
+    termos:
+      - together
+      - matters
+      - juntos
+      - propositivo
+      - diversidade
+      - inclusao
+      - cultura
+      - paixao
+      - desafio
+      - desafios
+      - estrategico
+      - continua
+      - evolucao
+      - melhorias
+      - clientes
+      - cliente
+      - stakeholders
+      - negocio
+      - entrega
+      - fara
+      - podem

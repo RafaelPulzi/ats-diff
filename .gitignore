@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+
+# Dado pessoal: nunca (RNF-03)
+curriculos/
+vagas/
+*.pdf
+*.docx
+meu-cv*
+.env
+
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

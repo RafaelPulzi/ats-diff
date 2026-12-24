@@ -1,0 +1,29 @@
+# Grupos de sinônimos (ADR 0001). O primeiro termo de cada grupo é o canônico.
+#
+# Critério para juntar dois termos: um recrutador ou um sistema de triagem
+# trataria um como evidência do outro? Se a resposta é "depende da vaga", não junta.
+
+grupos:
+  - termos: [observabilidade, observability, monitoramento, monitoring]
+    motivo: Na prática de mercado, quem pede observabilidade aceita experiência descrita como monitoramento.
+
+  - termos: [ci/cd, ci, cd, integracao continua, continuous integration, pipeline de build]
+    motivo: Variações do mesmo tema em vagas brasileiras e internacionais.
+
+  - termos: [kubernetes, k8s]
+    motivo: Abreviação consagrada; nenhuma vaga distingue as duas.
+
+  - termos: [infraestrutura como codigo, iac, infrastructure as code]
+    motivo: Mesmo conceito, três grafias.
+
+  - termos: [testes automatizados, testes unitarios, unit tests, automated testing]
+    motivo: Agrupados de propósito — vaga que pede um aceita evidência do outro.
+
+  - termos: [python, python3]
+    motivo: Versão no nome não é outra competência.
+
+  - termos: [mensageria, filas, message queue, kafka, rabbitmq]
+    motivo: >
+      Agrupamento deliberadamente largo para a triagem por termo. Para avaliar
+      profundidade a vaga cita a tecnologia específica, e aí o termo específico
+      aparece na lacuna de qualquer forma.
