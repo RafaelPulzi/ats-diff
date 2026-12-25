@@ -91,6 +91,18 @@ por citação, não por contagem de termo, e calculada depois do descarte de ru�
 Contar termo tratava `wellhub` e `bigquery` como iguais.
 _Evitar_: match, aderência, compatibilidade, score, nota, fit.
 
+**Calha**:
+O vão horizontal entre duas colunas de uma página. É o indício que a ferramenta
+procura para saber que a extração intercalou as linhas das duas colunas, e o único
+lugar onde esse problema é visível (ADR 0006).
+_Evitar_: gutter, margem, espaço, separador.
+
+**Aviso de extração**:
+Uma ressalva que o relatório faz sobre si mesmo: a leitura deu certo, mas uma
+parte do resultado não é confiável, e o aviso diz qual. Não é erro — o relatório
+sai do mesmo jeito, porque a outra parte continua valendo (ADR 0006).
+_Evitar_: warning, alerta, erro leve.
+
 **Extração vazia**:
 Um arquivo que abriu sem erro e do qual não saiu texto nenhum. Não é um
 documento em branco a ser comparado: é uma extração que falhou, e por isso é

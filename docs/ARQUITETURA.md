@@ -15,6 +15,11 @@ não é termo não pode entrar no denominador da cobertura (ADR 0005).
 
 Cada etapa é uma função pura. Erro de resultado é sempre localizável numa delas, e cada uma tem teste próprio.
 
+O que o adaptador não consegue entregar inteiro, ele **declara**: `avisos_de`
+devolve o que o relatório precisa dizer sobre a própria extração — hoje, o indício
+de PDF em duas colunas (ADR 0006). Fica fora de `ler_texto`, porque é informação
+sobre a extração, não sobre o conteúdo.
+
 ## 2. Camadas
 
 ```
@@ -26,6 +31,9 @@ src/ats_diff/
     cobertura.py    comparação, cobertura ponderada e lacuna com prioridade
   adaptadores/
     leitor.py       texto, markdown, PDF e docx  ← o único I/O
+    documentos.py   PDF e docx, com dependência opcional
+    colunas.py      indício de extração em duas colunas → aviso (ADR 0006)
+    erros.py        erros de leitura, nomeados pela causa
     semantica.py    embeddings locais (Fase 3)
   cli.py
 vocabulario/
@@ -46,3 +54,4 @@ Porque ele cresce a cada vaga lida, e cada grupo novo é uma decisão: "observab
 | [0003](adr/0003-aponta-lacuna-nao-escreve-curriculo.md) | A ferramenta aponta lacuna; não escreve currículo |
 | [0004](adr/0004-sem-stemmer.md) | Plural por regra simples; a chave precisa ser consistente, não correta |
 | [0005](adr/0005-ruido-de-anuncio-versionado.md) | Ruído de anúncio em arquivo versionado, descartado na extração |
+| [0006](adr/0006-aviso-de-duas-colunas.md) | PDF de duas colunas: avisar sobre o limite, não reconstruir a ordem de leitura |

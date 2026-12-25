@@ -1,4 +1,4 @@
-"""Leitura de documento: `.docx` (RF-07, Fase 2).
+"""Leitura de documento: `.docx` e PDF (RF-07, Fase 2).
 
 Mora fora de `leitor.py` para que o despacho continue sendo uma tabela curta, e
 não o depósito de todo formato que a ferramenta vier a ler.
@@ -13,6 +13,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from ats_diff.adaptadores.colunas import aviso_de_duas_colunas, indicio_de_duas_colunas
 from ats_diff.adaptadores.erros import (
     DependenciaAusente,
     ErroDeLeitura,
@@ -131,3 +132,50 @@ def _destrancar(leitor: Any, caminho: Path, nao_destrancado: Any) -> None:
         raise ProtegidoPorSenha(
             f"{caminho.name} está protegido por senha; salve uma cópia sem senha e tente nela"
         )
+
+
+MODO_ALINHADO = "layout"
+
+
+def avisos_de_pdf(caminho: Path) -> tuple[str, ...]:
+    """O que o relatório deste PDF precisa declarar sobre si (ADR 0006).
+
+    Hoje é um aviso só, o de duas colunas, e ainda assim a função devolve tupla:
+    o segundo limite de extração que aparecer não vai querer mudar a assinatura
+    de `avisos_de` nem a fronteira da CLI.
+
+    **Abre o arquivo uma segunda vez, e isso é deliberado.** A extração do
+    relatório descarta o alinhamento horizontal, que é justamente onde a calha
+    entre as colunas se vê; detectar sobre o texto já extraído é impossível, não
+    difícil. Devolver os dois textos de `ler_pdf` para quem só quer o conteúdo
+    seria pior: carregaria o custo em todo uso, inclusive `.docx` e `.txt`, para
+    um aviso que só o PDF tem. Um currículo tem duas ou três páginas; a segunda
+    passagem custa milissegundos.
+
+    Erro de leitura **não** sobe daqui. Se o arquivo não abre, quem diz isso é
+    `ler_pdf`, com a mensagem certa; um aviso que falha é só um aviso a menos.
+    """
+    try:
+        texto_alinhado = _extrair_alinhado(caminho)
+    # Amplo de propósito: o aviso é acessório, e falha dele não pode virar
+    # erro de uso nem rastro de pilha num relatório que sai certo sem ele.
+    except Exception:
+        return ()
+    if indicio_de_duas_colunas(texto_alinhado):
+        return (aviso_de_duas_colunas(caminho.name),)
+    return ()
+
+
+def _extrair_alinhado(caminho: Path) -> str:
+    """O texto do PDF com o alinhamento horizontal preservado, só para inspeção.
+
+    Não é o texto que vira termo. O modo alinhado enche a linha de espaço para
+    reproduzir a posição na página, e alimentar o relatório com isso seria mexer
+    no espaçamento que o `test_pdf.py` existe para proteger.
+    """
+    pypdf = importar("pypdf", "pypdf")
+    leitor = pypdf.PdfReader(str(caminho))
+    _destrancar(leitor, caminho, pypdf.PasswordType.NOT_DECRYPTED)
+    return "\n".join(
+        pagina.extract_text(extraction_mode=MODO_ALINHADO) for pagina in leitor.pages
+    )

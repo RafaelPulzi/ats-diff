@@ -104,3 +104,34 @@ def escrever_pdf_palavra_a_palavra(caminho: Path, palavras: list[str]) -> Path:
     """Um PDF cujas palavras são posicionadas uma a uma, sem espaço no fluxo."""
     caminho.write_bytes(_montar([_fluxo_palavra_a_palavra(palavras)]))
     return caminho
+
+
+def _fluxo_de_duas_colunas(pares: list[tuple[str, str]], x_direita: float) -> bytes:
+    """Duas colunas escritas **linha a linha**, alternando entre elas.
+
+    É esta ordem — e não "coluna esquerda inteira, depois a direita" — que produz
+    o estrago do ADR 0006: as duas colunas compartilham o mesmo `y`, então a
+    extração junta as duas metades numa linha só e a adjacência se perde. Quando o
+    gerador escreve uma coluna de cada vez, o texto sai em ordem de leitura e não
+    há problema nenhum; é por isso que o aviso é sobre *indício*, não sobre o
+    arquivo ter duas colunas.
+    """
+    partes = ["BT", "/F1 12 Tf"]
+    y = 720.0
+    for esquerda, direita in pares:
+        partes.append(f"1 0 0 1 72 {y:.1f} Tm")
+        partes.append(f"({_escapar(esquerda)}) Tj")
+        if direita:
+            partes.append(f"1 0 0 1 {x_direita:.1f} {y:.1f} Tm")
+            partes.append(f"({_escapar(direita)}) Tj")
+        y -= 14.0
+    partes.append("ET")
+    return "\n".join(partes).encode("latin-1", errors="replace")
+
+
+def escrever_pdf_duas_colunas(
+    caminho: Path, pares: list[tuple[str, str]], x_direita: float = 330.0
+) -> Path:
+    """Um PDF de duas colunas intercaladas: cada par é (linha à esquerda, à direita)."""
+    caminho.write_bytes(_montar([_fluxo_de_duas_colunas(pares, x_direita)]))
+    return caminho

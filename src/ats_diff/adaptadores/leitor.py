@@ -13,7 +13,7 @@ from typing import Any
 
 import yaml
 
-from ats_diff.adaptadores.documentos import ler_docx, ler_pdf
+from ats_diff.adaptadores.documentos import avisos_de_pdf, ler_docx, ler_pdf
 from ats_diff.adaptadores.erros import (
     ArquivoNaoEncontrado,
     ExtracaoVazia,
@@ -42,6 +42,28 @@ LEITORES: dict[str, Callable[[Path], str]] = {
     ".docx": ler_docx,
     ".pdf": ler_pdf,
 }
+
+
+# Extensão → o que inspecionar no arquivo para avisar sobre limite de extração.
+# Tabela, pelo mesmo motivo de `LEITORES`: formato sem nada a declarar fica de
+# fora, e formato novo com limite novo entra como uma linha. Só o PDF tem linha
+# aqui — o `.docx` guarda a ordem de leitura no próprio XML, então não existe
+# nele o problema que o ADR 0006 descreve.
+DETECTORES: dict[str, Callable[[Path], tuple[str, ...]]] = {
+    ".pdf": avisos_de_pdf,
+}
+
+
+def avisos_de(caminho: Path) -> tuple[str, ...]:
+    """O que o relatório precisa declarar sobre a extração deste arquivo.
+
+    Separado de `ler_texto` de propósito: o aviso é sobre a **extração**, não
+    sobre o conteúdo, e misturá-lo no retorno do leitor obrigaria todo chamador a
+    lidar com um par onde hoje há uma string. Aqui, quem não quer aviso não paga
+    por ele.
+    """
+    detector = DETECTORES.get(caminho.suffix.lower())
+    return detector(caminho) if detector else ()
 
 
 def formatos_aceitos() -> str:

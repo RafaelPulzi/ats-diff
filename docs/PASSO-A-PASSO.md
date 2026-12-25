@@ -36,10 +36,16 @@ git init -b main && git add . && git commit -m "feat(core): normalização, term
 - [x] Fronteira de erro na CLI e despacho por extensão (prefactor).
 - [x] `.docx`: ordem do documento, tabela e tabela aninhada; cabeçalho de fora.
 - [x] PDF de uma coluna: várias páginas na ordem, espaçamento irregular provado.
-- [ ] Caminhos de erro de leitura: extração vazia, senha, formato trocado.
-- [ ] Aviso de PDF em duas colunas, e a ADR que registra o limite.
+- [x] Caminhos de erro de leitura: extração vazia, senha, formato trocado.
+- [x] Aviso de PDF em duas colunas, e a ADR que registra o limite (ADR 0006).
 - [ ] Teste de calibração opcional contra currículo real.
 - [ ] **Tag `v1.0.0`** (MVP): README com os formatos aceitos e fase atual em dia.
+
+> [!warning] O limite que a Fase 2 não conserta
+> PDF de **duas colunas** sai com as linhas das duas intercaladas. Termo de
+> palavra solta sobrevive; expressão que atravessa a quebra de linha da coluna
+> estreita, não. A ferramenta avisa e segue — reconstruir a ordem de leitura por
+> coordenada é segmentação de layout, outro projeto (ADR 0006).
 
 > [!note] A prova que o PDF passou
 > O currículo real, lido direto do `.pdf`, deu **47,4%** contra a vaga da

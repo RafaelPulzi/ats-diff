@@ -18,7 +18,8 @@ N05-ats-diff/
 │   │   ├── 0002-tudo-local.md
 │   │   ├── 0003-aponta-lacuna-nao-escreve-curriculo.md
 │   │   ├── 0004-sem-stemmer.md
-│   │   └── 0005-ruido-de-anuncio-versionado.md
+│   │   ├── 0005-ruido-de-anuncio-versionado.md
+│   │   └── 0006-aviso-de-duas-colunas.md
 │   ├── agents/
 │   │   ├── domain.md
 │   │   ├── issue-tracker.md
@@ -31,6 +32,7 @@ N05-ats-diff/
 │   └── ats_diff/
 │       ├── adaptadores/
 │       │   ├── __init__.py
+│       │   ├── colunas.py
 │       │   ├── documentos.py
 │       │   ├── erros.py
 │       │   ├── leitor.py
@@ -51,6 +53,7 @@ N05-ats-diff/
 │   ├── test_calibracao.py
 │   ├── test_cli.py
 │   ├── test_cobertura.py
+│   ├── test_colunas.py
 │   ├── test_documentos.py
 │   ├── test_erros_de_leitura.py
 │   ├── test_fases_seguintes.py
@@ -118,6 +121,7 @@ qual o vocabulário de triagem e onde mora o domínio. Gerado por
 | `0003-aponta-lacuna-nao-escreve-curriculo.md` | ADR 0003 — a ferramenta aponta a lacuna e para aí; não escreve currículo nem sugere termo como experiência. |
 | `0004-sem-stemmer.md` | ADR 0004 — a redução de plural fica na regra simples; a chave não precisa estar certa, precisa ser consistente. |
 | `0005-ruido-de-anuncio-versionado.md` | ADR 0005 — o ruído de anúncio sai na extração, a partir de arquivo versionado com motivo; é o que destravou a calibração da Fase 1. |
+| `0006-aviso-de-duas-colunas.md` | ADR 0006 — PDF de duas colunas intercala as linhas e mata a expressão; a ferramenta avisa e segue, porque reconstruir a ordem de leitura por coordenada é outro projeto. |
 
 ### `src/ats_diff/`
 
@@ -136,9 +140,10 @@ Adaptadores: leitura de arquivo e, na Fase 3, embeddings locais. Só aqui entra 
 | Arquivo | O que é e por que existe |
 |---|---|
 | `__init__.py` | Marca o pacote de adaptadores. |
-| `documentos.py` | Lê `.docx` e PDF, com importação tardia da dependência opcional. Fora de `leitor.py` para o despacho continuar sendo uma tabela curta. |
+| `colunas.py` | A heurística da calha: diz se a extração parece ter intercalado duas colunas, e monta o aviso (ADR 0006). Puro — quem abre o arquivo é `documentos.py`. Fica nos adaptadores porque calha é conhecimento sobre PDF, não sobre comparação. |
+| `documentos.py` | Lê `.docx` e PDF, com importação tardia da dependência opcional. Fora de `leitor.py` para o despacho continuar sendo uma tabela curta. Também faz a segunda extração, em modo alinhado, que alimenta o detector de colunas. |
 | `erros.py` | Os erros dos adaptadores, nomeados pela causa provável. Todos descendem de `ErroDeUso`. |
-| `leitor.py` | Despacha por extensão — texto, markdown, `.docx` e PDF — e carrega os dois vocabulários do YAML, sinônimos e ruído. |
+| `leitor.py` | Despacha por extensão — texto, markdown, `.docx` e PDF — e carrega os dois vocabulários do YAML, sinônimos e ruído. Guarda também `DETECTORES`, a tabela de avisos de extração por formato (ADR 0006). |
 | `semantica.py` | Correspondência por significado com embeddings locais pelo Ollama (RF-08). Fase 3. |
 
 ### `src/ats_diff/core/`
@@ -165,10 +170,11 @@ Testes. O núcleo é testado com textos escritos na própria asserção (RNF-01,
 | `test_arquitetura.py` | Trava duas regras: núcleo sem I/O (RNF-01) e nenhum cliente HTTP no projeto (RNF-02, ADR 0002). |
 | `test_cli.py` | Especificação da CLI: `comparar` em tabela e JSON e `termos` (RF-06). |
 | `test_cobertura.py` | Especificação do relatório: cobertura, lacuna, prioridade e o efeito do vocabulário (RF-05, cenários C3 a C5). |
+| `test_colunas.py` | Especificação do aviso de duas colunas: a heurística, o estrago que ela denuncia, e — o que mais importa — os falsos positivos que ela não pode dar, como data alinhada à direita (ADR 0006). |
 | `test_documentos.py` | Especificação da leitura de `.docx`: ordem do documento, tabela, tabela aninhada, cabeçalho de fora e dependência ausente. Fixtures geradas em tempo de execução (RNF-03). |
 | `test_erros_de_leitura.py` | A garantia de que nada sem texto vira relatório: PDF digitalizado, PDF com senha, `.doc` renomeado, arquivo truncado. Cobertura de 100% sobre nada é pior que um erro. |
 | `test_pdf.py` | Especificação da leitura de PDF de uma coluna: várias páginas na ordem, adjacência preservada, espaçamento irregular que não altera os termos, e PDF que não abre. |
-| `pdf_minimo.py` | Escreve um PDF mínimo à mão, para a fixture nascer em tempo de execução sem dependência de geração (RNF-03, e o `.gitignore` proíbe `*.pdf`). Não é código de produção. |
+| `pdf_minimo.py` | Escreve um PDF mínimo à mão, para a fixture nascer em tempo de execução sem dependência de geração (RNF-03, e o `.gitignore` proíbe `*.pdf`). Gera uma coluna, palavra a palavra e duas colunas intercaladas. Não é código de produção. |
 | `test_fases_seguintes.py` | Especificação executável das fases 3 e 4: correspondência por significado e histórico entre versões. Pendente. |
 | `test_leitor.py` | Especificação do adaptador de leitura: despacho por extensão, formatos aceitos vindos da tabela e um erro nomeado por causa provável. |
 | `test_ruido.py` | Especificação do ruído de anúncio: descarte na extração, janela de inspeção, categoria e a precedência do vocabulário (ADR 0005). |

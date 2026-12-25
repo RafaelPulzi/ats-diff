@@ -14,7 +14,12 @@ from rich.console import Console
 from rich.table import Table
 
 from ats_diff import __version__
-from ats_diff.adaptadores.leitor import carregar_ruido, carregar_vocabulario, ler_texto
+from ats_diff.adaptadores.leitor import (
+    avisos_de,
+    carregar_ruido,
+    carregar_vocabulario,
+    ler_texto,
+)
 from ats_diff.core import (
     Prioridade,
     Relatorio,
@@ -82,11 +87,13 @@ def comparar_arquivos(
     with fronteira_de_erro():
         grupos, ruido = _carregar(vocabulario)
         relatorio = comparar(ler_texto(curriculo), ler_texto(vaga), grupos, ruido)
+        avisos = avisos_de(curriculo) + avisos_de(vaga)
 
     if formato is Formato.JSON:
-        console.print_json(json.dumps(_como_json(relatorio), ensure_ascii=False))
+        console.print_json(json.dumps(_como_json(relatorio, avisos), ensure_ascii=False))
         return
 
+    _avisar(avisos)
     _avisar_conflitos(relatorio)
     console.print(
         f"cobertura: [bold]{relatorio.cobertura:.0f}%[/] (ponderada por citação) · "
@@ -133,6 +140,7 @@ def termos(
         grupos, ruido = _carregar(vocabulario)
         ruido = ruido.sem_os_conflitos(grupos)
         texto = ler_texto(arquivo)
+        _avisar(avisos_de(arquivo))
 
     como_escrito = formas_de(texto, ruido)
     tabela = Table(title=f"Termos extraídos de {arquivo.name}")
@@ -152,6 +160,16 @@ def termos(
 
     if com_ruido:
         _mostrar_descartes(texto, ruido)
+
+
+def _avisar(avisos: tuple[str, ...]) -> None:
+    """Mostra os limites de extração antes da tabela (ADR 0006).
+
+    Antes, e não depois: o aviso muda como se lê o que vem a seguir, e aviso
+    embaixo de uma tabela de quarenta linhas é aviso que ninguém viu.
+    """
+    for aviso in avisos:
+        console.print(f"[yellow]aviso:[/] {aviso}")
 
 
 def _mostrar_descartes(texto: str, ruido: Ruido) -> None:
@@ -188,9 +206,16 @@ def _avisar_conflitos(relatorio: Relatorio) -> None:
     )
 
 
-def _como_json(relatorio: Relatorio) -> dict[str, object]:
+def _como_json(relatorio: Relatorio, avisos: tuple[str, ...] = ()) -> dict[str, object]:
+    """O relatório para máquina. Os avisos entram **no JSON**, não no console.
+
+    Imprimir o aviso fora do JSON sujaria a saída que outro programa vai ler, e
+    omiti-lo esconderia de quem automatiza justamente a ressalva que o ADR 0006
+    manda declarar.
+    """
     return {
         "cobertura": round(relatorio.cobertura, 1),
+        "avisos": list(avisos),
         "termos_da_vaga": relatorio.termos_da_vaga,
         "termos_cobertos": relatorio.termos_cobertos,
         "citacoes_da_vaga": relatorio.citacoes_da_vaga,
