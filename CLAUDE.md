@@ -2,7 +2,7 @@
 
 ## Ordem de leitura
 
-1. `SPEC.md` · 2. `docs/ARQUITETURA.md` · 3. `docs/PASSO-A-PASSO.md` — **fase atual: 2**.
+1. `SPEC.md` · 2. `docs/ARQUITETURA.md` · 3. `docs/PASSO-A-PASSO.md` — **fase atual: 3** (fases 1 e 2 entregues na `v1.0.0`).
 
 ## Regras de trabalho
 

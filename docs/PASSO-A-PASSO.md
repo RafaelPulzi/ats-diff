@@ -39,7 +39,7 @@ git init -b main && git add . && git commit -m "feat(core): normalização, term
 - [x] Caminhos de erro de leitura: extração vazia, senha, formato trocado.
 - [x] Aviso de PDF em duas colunas, e a ADR que registra o limite (ADR 0006).
 - [x] Teste de calibração opcional contra currículo real (`ATS_DIFF_CALIBRACAO`).
-- [ ] **Tag `v1.0.0`** (MVP): README com os formatos aceitos e fase atual em dia.
+- [x] **Tag `v1.0.0`** (MVP): README com os formatos aceitos e fase atual em dia.
 
 > [!note] O que a calibração de 2026-12-25 encontrou, e o que ela consertou
 > Contra o currículo real e três vagas do LinkedIn, a vaga em **inglês** deu

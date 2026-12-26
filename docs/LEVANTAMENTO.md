@@ -38,6 +38,25 @@
 
 ## 5. Checklist de partida
 
-- [ ] Q1 a Q4 respondidas
-- [ ] `uv sync` e `uv run pytest` verdes
-- [ ] Rodar contra uma vaga real e conferir a saída de `ats-diff termos` a olho — é o que calibra Q1 e Q2
+- [x] Q1 a Q4 respondidas (2026-12-24, ADR 0004 e 0005). Q5 e Q6 vieram depois e
+      também estão fechadas (2026-12-25, ADR 0007) — o SPEC não tem questão aberta.
+- [x] `uv sync` e `uv run pytest` verdes
+- [x] Rodar contra uma vaga real e conferir a saída de `ats-diff termos` a olho.
+      Feito duas vezes, e as duas acharam defeito que a suíte verde não via:
+      em 2026-12-24 o ruído de anúncio (ADR 0005), em 2026-12-25 o mesmo
+      problema em inglês e o nome próprio na prioridade alta (ADR 0007).
+      Virou `tests/test_calibracao_real.py`, opcional e fora do repositório.
+
+> [!tip] O que esse passo custou e por que ele fica
+> Ele é o único item do projeto que não dá para automatizar, porque depende de
+> arquivo que não pode ser versionado (RNF-03) — e é o que mais encontrou. Nas
+> duas vezes a suíte estava verde e a saída era inútil.
+
+## 6. Riscos que a calibração confirmou
+
+| Risco | Estado |
+|---|---|
+| PDF de duas colunas intercala as linhas e mata a expressão | Confirmado. A ferramenta avisa; não conserta (ADR 0006) |
+| O `ruido.yaml` cobre um idioma e não o outro | Confirmado e consertado; vaga em inglês dava 8% (ADR 0005, adendo) |
+| A lista de ruído engolir um termo técnico | Não observado. Mitigação: `termos --com-ruido` e a regra de ouro do ADR 0007 |
+| Nome de empresa e topônimo na prioridade alta | Confirmado e consertado (ADR 0007) |
