@@ -34,6 +34,21 @@ _VAZIAS_EN = (
     "the of and or to in on for with without at by from is are be been as that this"
     " these those an it its will shall can may should would our your their you we they"
     " what which who when where how do does did have has had not no yes all any each"
+    # Acrescentadas em 2026-12-25: a calibração contra vaga em inglês mostrou
+    # `into`, `now`, `over` e `most` como lacuna de prioridade alta. Elas são
+    # gramaticais — por isso moram aqui, e não no `ruido.yaml` (ADR 0005).
+    " into over under above through within across per via about between during before"
+    " after against upon among toward towards out up also such other another own"
+    " same only very too just now then there here again once one while than whether because"
+    " however therefore both few some many much several most every am was were being"
+    " having must might could ought them us him her his she he me my mine yours ours"
+    " theirs itself himself herself yourself themselves ourselves whom whose if else"
+    # Fragmento de contração: `We're` é tokenizado como `we` + `re`, porque o
+    # apóstrofo não é caractere de palavra. `re` chegou a ser termo de uma vaga
+    # real. Lista curada e não regra sobre apóstrofo, pelo motivo do ADR 0005:
+    # a regra atropelaria `client's` → `client`, que é extração correta.
+    " re ll ve nt don doesn didn isn aren wasn weren won hasn haven hadn couldn"
+    " shouldn wouldn ain"
 )
 
 PALAVRAS_VAZIAS = frozenset(f"{_VAZIAS_PT} {_VAZIAS_EN}".split())

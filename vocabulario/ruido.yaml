@@ -55,6 +55,28 @@ ruido:
       - participar
       - trabalhar
       - entregar
+      # 2026-12-25: conjugados na primeira pessoa do plural, que é como
+      # consultoria escreve o próprio parágrafo de apresentação.
+      - atendemos
+      - geramos
+      - reunimos
+      - oferecemos
+      - oferecer
+      - ajudar
+      - ajuda
+      - apoiar
+      - interagir
+      - procurando
+      - buscamos
+      - visite
+      - gerar
+      - reinventar
+      - liderar
+      - considerando
+      - envolvendo
+      - trabalhando
+      - incluindo
+      - fazer
 
   - categoria: cabecalho de seccao
     motivo: >
@@ -120,6 +142,22 @@ ruido:
       - novos
       - parte
       - saiba
+      - analista
+      - profissionais
+      - porte
+      - leitura
+      - acordo
+      - estamos
+      - disso
+      - alem
+      - forma
+      - todos
+      - diferentes
+      - necessidades
+      - robustas
+      - ampla
+      - interesse
+      - vai
 
   - categoria: beneficio
     motivo: >
@@ -162,6 +200,27 @@ ruido:
       - participacao
       - resultados
       - plr
+      # 2026-12-25: `desconto` saiu como lacuna de prioridade alta numa vaga de
+      # consultoria, vindo de "Desconto Farmácia" e "compra de ações com desconto".
+      - desconto
+      - descontos
+      - farmacia
+      - assistencia
+      - subsidiada
+      - titular
+      - dependentes
+      - totalpass
+      - acoes
+      - compra
+      - opcao
+      - licenca
+      - maternidade
+      - paternidade
+      - estendida
+      - ppr
+      - idiomas
+      - escola
+      - parceria
 
   - categoria: logistica de contrato
     motivo: >
@@ -201,6 +260,17 @@ ruido:
       - reunioes
       - tempo
       - combinar
+      - politica
+      - vigente
+      - localidade
+      - niveis
+      - senioridade
+      - correlatas
+      - andamento
+      # Adjetivo de ênfase de anúncio, não competência. `grandes` foi lacuna de
+      # prioridade alta vindo de "grandes volumes de dados" (2026-12-25).
+      - grandes
+      - grande
 
   - categoria: prosa institucional
     motivo: >
@@ -228,3 +298,337 @@ ruido:
       - entrega
       - fara
       - podem
+      # 2026-12-25: o parágrafo "sobre a empresa" de uma consultoria grande.
+      # Nada aqui é competência; é autoapresentação institucional.
+      - reinvencao
+      - ecossistema
+      - proprietarios
+      - bilhoes
+      - receita
+      - fiscal
+      - mensuraveis
+      - rapidamente
+      - excelente
+      - preferida
+      - parceira
+      - principais
+      - profundo
+      - lideres
+      - liberando
+      - habilitada
+      - focada
+      - poder
+      - valor
+      - mundo
+      - pessoas
+      - organizacoes
+      - setores
+      - industria
+      - suprimentos
+      - cadeia
+      - financas
+      - nucleo
+      - digital
+      - ponta
+      - mil
+      - lugar
+      - talento
+      - talentos
+      - ativos
+      - relacionamentos
+      - estrategia
+      - adocao
+      - segura
+      - avancadas
+      - capacidades
+
+  # --- Inglês -------------------------------------------------------------
+  #
+  # Acrescentadas em 2026-12-25. A calibração contra uma vaga real toda em
+  # inglês deu 8,0% de cobertura para um currículo que atende a vaga, com
+  # `work`, `ability`, `team` e `experience` como lacuna de prioridade alta.
+  # Era o ADR 0005 se repetindo em terreno que ele não cobriu: o arquivo tinha
+  # sido semeado contra duas vagas em português.
+  #
+  # Categorias espelham as de cima de propósito. A decisão de o que é ruído é a
+  # mesma nos dois idiomas; só o léxico muda.
+
+  - categoria: verbo de anuncio em ingles
+    motivo: >
+      O equivalente exato do infinitivo em português: anúncio em inglês escreve
+      "build and maintain pipelines", "design, build and optimize". Verbo de
+      atividade não é competência que alguém tenha ou não tenha. Lista curada,
+      não regra de sufixo, pelo mesmo motivo do grupo em português.
+    termos:
+      - build
+      - building
+      - built
+      - design
+      - designed
+      - maintain
+      - maintaining
+      - maintained
+      - develop
+      - developing
+      - deliver
+      - delivering
+      - delivered
+      - ensure
+      - ensuring
+      - implement
+      - implemented
+      - manage
+      - managed
+      - managing
+      - work
+      - working
+      - create
+      - creating
+      - created
+      - optimize
+      - optimized
+      - deploy
+      - deployed
+      - write
+      - written
+      - tuned
+      - contribute
+      - identify
+      - dedicate
+      - perform
+      - performing
+      - join
+      - connect
+      - integrate
+      - apply
+      - take
+      - make
+      - move
+      - grow
+      - close
+      - turn
+      - show
+      - shows
+      - looking
+      - seeking
+
+  - categoria: cabecalho de seccao em ingles
+    motivo: >
+      Título de bloco. "The Opportunity", "What We're Looking For", "What We
+      Offer", "We're Most Proud Of", "Work Authorization Requirements". Aparece
+      em toda vaga, no mesmo lugar, e nunca é algo que se tenha no currículo.
+    termos:
+      - opportunity
+      - offer
+      - overview
+      - summary
+      - proud
+      - authorization
+      - notice
+      - privacy
+
+  - categoria: generico de triagem em ingles
+    motivo: >
+      Palavra que toda vaga em inglês usa e nenhuma distingue. `experience`,
+      `ability` e `team` foram lacuna de prioridade alta na calibração sem
+      informar nada. Mantidos de fora, pelo critério do ADR 0005, os conceitos
+      de trabalho que alguém pode genuinamente não ter: `cloud`, `governance`,
+      `pipelines`, `agile` e `scrum` continuam sendo termo.
+    termos:
+      - experience
+      - experiences
+      - knowledge
+      - ability
+      - abilities
+      - skills
+      - skill
+      - team
+      - teams
+      - talent
+      - talents
+      - professional
+      - professionals
+      - candidate
+      - candidates
+      - applicant
+      - applicants
+      - company
+      - companies
+      - client
+      - clients
+      - customer
+      - customers
+      - career
+      - careers
+      - opportunities
+      - role
+      - roles
+      - level
+      - field
+      - related
+      - required
+      - preferred
+      - plus
+      - strong
+      - solid
+      - excellent
+      - proven
+      - meaningful
+      - relevant
+      - leading
+      - elite
+      - vetted
+      - talented
+      - highly
+      - successful
+      - positive
+      - difficult
+      - complex
+      - extreme
+      - forensic
+      - daily
+      - flexible
+      - years
+      - year
+      - degree
+      - bachelor
+      - technical
+      - environment
+      - environments
+      - mindset
+      - attitude
+      - ownership
+      - detail
+      - attention
+      - commitment
+      - commitments
+      - expectations
+      - goals
+      - challenge
+      - basis
+      - needs
+      - capability
+      - capabilities
+      - solutions
+      - solution
+      - partner
+      - partners
+      - software
+      - development
+      - offering
+      - find
+      - get
+      - prove
+      - produced
+      - expand
+      - match
+      - forward
+      - demo
+      - twice
+      - three
+      - least
+      - higher
+      - major
+      - large
+      - custom
+      - completed
+      - progress
+      - authorized
+      - country
+      - posting
+      - job
+      - jobs
+      - products
+      - individuals
+      - execution
+      - integrated
+      - connecting
+      - startups
+      - fortune
+      - promoter
+      - glassdoor
+      - specializing
+      - designers
+      - advanced
+      - intermediate
+      - value
+      - confidence
+      - certainty
+      - production
+      - project
+      - projects
+      - based
+      - directly
+      - existing
+      - alongside
+      - needed
+      - agreed
+      - currently
+      - future
+      - step
+      - way
+      - ways
+      - gap
+      - start
+      - first
+      - day
+      - days
+
+  - categoria: beneficio em ingles
+    motivo: >
+      Pacote de benefícios, o equivalente do bloco em português. Não é
+      competência e não entra em currículo.
+    termos:
+      - pay
+      - competitive
+      - remote
+      - continuing
+      - education
+      - sponsor
+      - visa
+      - visas
+      - rating
+      - score
+      - average
+      - industry
+
+  - categoria: prosa institucional em ingles
+    motivo: >
+      Slogan, autoelogio e o parágrafo de diversidade que quase toda vaga
+      internacional traz. Sobra do texto do anúncio, não do que a vaga pede.
+      `ai` fica **de fora**: é tecnologia de verdade, e lacuna nela é honesta.
+    termos:
+      - diverse
+      - diversity
+      - inclusive
+      - inclusion
+      - accessible
+      - welcome
+      - races
+      - religions
+      - genders
+      - sexual
+      - orientations
+      - national
+      - origins
+      - gender
+      - fair
+      - transparent
+      - global
+      - collaboration
+      - perspectives
+      - committed
+      - fostering
+      - focus
+      - mission
+      - world
+      - worlds
+      - greatest
+      - millions
+      - hundreds
+      - lives
+      - users
+      - impacted
+      - positively
+      - network
+      - ecosystem

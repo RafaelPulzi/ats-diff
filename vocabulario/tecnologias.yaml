@@ -27,3 +27,71 @@ grupos:
       Agrupamento deliberadamente largo para a triagem por termo. Para avaliar
       profundidade a vaga cita a tecnologia específica, e aí o termo específico
       aparece na lacuna de qualquer forma.
+
+  # --- Português ↔ inglês -------------------------------------------------
+  #
+  # Acrescentados em 2026-12-25. A calibração mostrou um caso que o arquivo não
+  # cobria: **currículo em português contra vaga em inglês**. Depois de tirar o
+  # ruído, a vaga da FullStack ainda pedia `engineer`, `engineering` e
+  # `data engineer` — que o currículo tem, escritos `engenheiro`, `engenharia` e
+  # `engenheiro de dados`. Não era lacuna; era tradução faltando.
+  #
+  # É o caso central do ADR 0001: a decisão "um recrutador trataria um como
+  # evidência do outro?" tem resposta óbvia aqui, e precisa estar escrita.
+  # O SPEC já dizia que vaga brasileira mistura os dois idiomas (RF-02); o
+  # vocabulário tinha parado nas tecnologias.
+
+  - termos: [dados, data]
+    motivo: Mesma palavra, dois idiomas. Vaga brasileira escreve as duas na mesma frase.
+
+  - termos: [engenharia, engineering]
+    motivo: Tradução direta. O currículo em português não deixa de ter a competência.
+
+  - termos: [engenheiro, engineer]
+    motivo: Tradução direta do cargo.
+
+  - termos: [engenharia de dados, data engineering]
+    motivo: >
+      Declarado além das palavras soltas porque a expressão é comparada pela
+      chave inteira: sem esta linha, `data engineering` não casaria com
+      `engenharia de dados` mesmo com as duas palavras já agrupadas.
+
+  - termos: [engenheiro de dados, data engineer]
+    motivo: Mesma razão da linha acima, para o cargo.
+
+  - termos: [nuvem, cloud]
+    motivo: >
+      Tradução direta. Não muda o resultado de quem não tem nenhuma das duas —
+      e é esse o ponto: a lacuna em `cloud` continua honesta quando ela existe.
+
+  - termos: [modelagem, modeling, modelling]
+    motivo: Tradução direta, com as duas grafias do inglês.
+
+  - termos: [ingestao, ingestion]
+    motivo: Tradução direta.
+
+  - termos: [processamento, processing]
+    motivo: Tradução direta.
+
+  - termos: [consulta, consultas, query, queries]
+    motivo: Tradução direta; as duas formas de cada idioma, porque a redução de plural não cruza idioma.
+
+  - termos: [qualidade de dados, data quality]
+    motivo: Expressão declarada, pelo mesmo motivo de `engenharia de dados`.
+
+  - termos: [governanca de dados, data governance]
+    motivo: Expressão declarada, pelo mesmo motivo de `engenharia de dados`.
+
+  - termos: [armazem de dados, data warehouse, warehouse]
+    motivo: >
+      `warehouse` sozinho entra no grupo porque em vaga de dados ele nunca
+      significa depósito físico.
+
+  - termos: [aprendizado de maquina, machine learning, ml]
+    motivo: Abreviação consagrada e tradução direta.
+
+  - termos: [visao computacional, computer vision]
+    motivo: Tradução direta.
+
+  - termos: [web scraping, raspagem de dados, scraping]
+    motivo: O termo em inglês é o usado no mercado brasileiro; a tradução aparece em vaga mais formal.

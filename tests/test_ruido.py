@@ -12,6 +12,7 @@ from ats_diff.core import (
     palavras_de,
     palavras_descartadas,
 )
+from tests.conftest import PASTA_DE_VOCABULARIO
 
 
 def test_palavra_de_ruido_nao_vira_termo(ruido: Ruido) -> None:
@@ -70,3 +71,24 @@ def test_entrada_que_o_yaml_leu_como_booleano_falha_com_dica() -> None:
 
 def test_ruido_vazio_nao_descarta_nada() -> None:
     assert palavras_de("desenvolver wellhub", Ruido.vazio()) == ["desenvolver", "wellhub"]
+
+
+def test_nenhuma_palavra_vazia_gramatical_esta_no_arquivo_de_ruido() -> None:
+    """As duas listas não podem se sobrepor, e a violação é barulhenta.
+
+    Palavra vazia some em `palavras_cruas`, antes do ruído. Uma entrada do
+    `ruido.yaml` que também seja palavra vazia reduz a zero palavra, e
+    `EntradaDeRuidoInvalida` estoura **no carregamento** — a ferramenta inteira
+    para de abrir, em todo comando, por causa de uma linha de YAML.
+
+    Aconteceu de verdade em 2026-12-25: `off` entrou nas vazias gramaticais em
+    inglês e colidiu com o `off` de "Birthday Off", que já era benefício. Este
+    teste diz qual é a palavra; o erro de carregamento só dizia que ela existia.
+    """
+    import yaml
+
+    from ats_diff.core.texto import PALAVRAS_VAZIAS
+
+    carregado = yaml.safe_load((PASTA_DE_VOCABULARIO / "ruido.yaml").read_text(encoding="utf-8"))
+    termos = {str(termo).lower() for grupo in carregado["ruido"] for termo in grupo["termos"]}
+    assert not termos & PALAVRAS_VAZIAS

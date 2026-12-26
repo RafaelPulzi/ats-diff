@@ -65,3 +65,39 @@ Quatro decisões que acompanham:
   janela acima e o teste de calibração (`tests/test_calibracao.py`), que lê o
   arquivo de verdade do repositório, não uma cópia de mentira.
 - O arquivo cresce uma linha por vaga lida, com autor, data e motivo no Git.
+
+## Adendo de 2026-12-25 — o mesmo defeito, em inglês
+
+A calibração da Fase 2, contra o currículo real e três vagas do LinkedIn,
+mostrou que esta ADR tinha sido aplicada só em metade do terreno. O arquivo fora
+semeado contra duas vagas em português; uma vaga **em inglês** passou inteira:
+
+| Vaga | Antes | Depois | Lacunas de prioridade alta |
+|---|---|---|---|
+| Databricks, português | 58,8% | 61,0% | nenhuma, antes e depois |
+| Databricks, **inglês** | **8,0%** | **28,8%** | 19 → 4 |
+| Power BI, português institucional | **21,6%** | **40,1%** | 12 → 10 |
+
+Oito por cento era a mesma mentira dos 22,5% que originaram esta ADR, com outro
+léxico: `work`, `ability`, `team`, `experience` e `talent` como prioridade alta.
+
+Três causas, com conserto diferente em cada uma — e a distinção importa, porque
+cada uma mora num arquivo diferente:
+
+1. **Palavra vazia gramatical em inglês faltando** (`into`, `over`, `most`,
+   `now`, `every`…). Foi para `texto.py`, pelo critério já escrito nesta ADR:
+   gramatical não é decisão de ninguém, logo mora no código. Entrou junto o
+   fragmento de contração — `We're` tokeniza como `we` + `re`, e `re` chegou a
+   ser termo de uma vaga real.
+2. **Ruído de anúncio em inglês**, que não existia. As categorias novas espelham
+   as de português de propósito: a decisão de o que é ruído é a mesma nos dois
+   idiomas, só o léxico muda.
+3. **Tradução, que não é ruído nenhum.** Depois de limpar, a vaga em inglês
+   ainda pedia `engineering` e `data engineer` — que o currículo tem, escritos
+   em português. Isso é ADR 0001, não esta: virou grupo de sinônimo PT↔EN em
+   `tecnologias.yaml`. Tratar tradução como ruído teria **escondido** uma
+   competência que a pessoa tem, que é o erro oposto e pior.
+
+O que sobrou na prioridade alta depois do conserto é honesto (`nuvem` e `ai`, que
+o currículo realmente não tem; `power bi`, que é o ponto da vaga de Power BI) —
+menos nome de empresa e topônimo, que são a issue #10 e uma decisão em aberto.

@@ -41,13 +41,17 @@ git init -b main && git add . && git commit -m "feat(core): normalização, term
 - [x] Teste de calibração opcional contra currículo real (`ATS_DIFF_CALIBRACAO`).
 - [ ] **Tag `v1.0.0`** (MVP): README com os formatos aceitos e fase atual em dia.
 
-> [!caution] O que a calibração de 2026-12-25 encontrou
-> Contra o currículo real e três vagas do LinkedIn: **58,8%** na vaga Databricks
-> em português (saudável, nenhuma lacuna alta), **8,0%** na mesma vaga em
-> **inglês**, e **21,6%** numa vaga de Power BI com prosa institucional. O
-> `ruido.yaml` é quase todo em português, então vaga em inglês passa inteira —
-> é o ADR 0005 se repetindo em terreno que ele não cobriu. Fica para a v1.0.0
-> decidir; a Fase 2 registra a medição e não finge que está resolvido.
+> [!note] O que a calibração de 2026-12-25 encontrou, e o que ela consertou
+> Contra o currículo real e três vagas do LinkedIn, a vaga em **inglês** deu
+> **8,0%** de cobertura para um currículo que a atende: o `ruido.yaml` tinha
+> sido semeado só em português. Três causas, três arquivos — vazias gramaticais
+> em `texto.py`, ruído em inglês no `ruido.yaml`, e **tradução** em
+> `tecnologias.yaml`, que não é ruído e teria escondido competência se tratada
+> como tal. Resultado: 8,0% → **28,8%** em inglês, 21,6% → **40,1%** na vaga
+> institucional, e a prioridade alta ficou honesta (adendo do ADR 0005).
+>
+> Fica em aberto o que a lista curada não alcança: nome de empresa, topônimo e
+> número solto (issue #10 e questão Q5 do SPEC).
 
 > [!warning] O limite que a Fase 2 não conserta
 > PDF de **duas colunas** sai com as linhas das duas intercaladas. Termo de
