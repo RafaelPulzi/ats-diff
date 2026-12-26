@@ -47,11 +47,20 @@ git init -b main && git add . && git commit -m "feat(core): normalização, term
 > sido semeado só em português. Três causas, três arquivos — vazias gramaticais
 > em `texto.py`, ruído em inglês no `ruido.yaml`, e **tradução** em
 > `tecnologias.yaml`, que não é ruído e teria escondido competência se tratada
-> como tal. Resultado: 8,0% → **28,8%** em inglês, 21,6% → **40,1%** na vaga
-> institucional, e a prioridade alta ficou honesta (adendo do ADR 0005).
+> como tal (adendo do ADR 0005).
 >
-> Fica em aberto o que a lista curada não alcança: nome de empresa, topônimo e
-> número solto (issue #10 e questão Q5 do SPEC).
+> O que sobrou na prioridade alta depois disso não era prosa, era **nome
+> próprio** — `fullstack` citado 7×, `accenture` 3×. Fechado pelo ADR 0007,
+> junto com número solto (questão Q5) e resto de URL.
+>
+> | Vaga | Início | ADR 0005 | ADR 0007 |
+> |---|---|---|---|
+> | Databricks, português | 58,8% | 61,0% | **68,2%** |
+> | Databricks, inglês | 8,0% | 28,8% | **35,8%** |
+> | Power BI, institucional | 21,6% | 40,1% | **42,2%** |
+>
+> A prioridade alta ficou só com lacuna honesta: `nuvem` e `ai`, que o currículo
+> realmente não tem, e `power bi`, que é o ponto daquela vaga.
 
 > [!warning] O limite que a Fase 2 não conserta
 > PDF de **duas colunas** sai com as linhas das duas intercaladas. Termo de
