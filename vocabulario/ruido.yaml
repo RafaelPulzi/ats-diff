@@ -632,3 +632,65 @@ ruido:
       - positively
       - network
       - ecosystem
+
+  # --- As duas categorias que nunca ficam completas, e não precisam ---------
+  #
+  # Decididas em 2026-12-25 pelo ADR 0007. Diferente de todas as de cima, estas
+  # duas descrevem conjuntos **abertos**: existe empresa nova toda semana e
+  # cidade que esta lista nunca viu.
+  #
+  # A aposta é que elas não precisam ser completas, só precisam estar completas
+  # **para as vagas que você lê** — e esse conjunto é pequeno. É literalmente o
+  # que o ADR 0005 já diz que este arquivo faz: cresce uma linha por vaga lida.
+  # Quando um nome novo aparecer na prioridade alta, ele entra aqui.
+  #
+  # Regra de ouro ao acrescentar: **nome de empresa que também é produto não
+  # entra.** `databricks`, `snowflake`, `oracle`, `atlassian` e `amazon` são
+  # tecnologia em vaga de dados, e derrubá-los seria pior que o problema.
+
+  - categoria: nome de empresa
+    motivo: >
+      O anúncio repete o nome da própria empresa, às vezes muitas vezes
+      (`fullstack` apareceu 7× numa vaga só, como lacuna de prioridade alta).
+      Saber o nome da empresa não é competência, e nenhum currículo deveria
+      ganhar por citá-lo. Só entram aqui nomes que **não** são também produto.
+    termos:
+      - accenture
+      - avanade
+      - fullstack
+      - jobbol
+      - capgemini
+      - globant
+      - bairesdev
+      - hcltech
+      - totvs
+      - glassdoor
+
+  - categoria: toponimo
+    motivo: >
+      Cidade, estado, país e região aparecem na logística de contrato — "Híbrido
+      em São Paulo", "candidatos de Guarulhos ou Osasco também são
+      considerados", "Remote - Latin America". Importa para decidir se você se
+      candidata, nunca para saber o que falta no currículo.
+
+      `amazonas` fica **de fora** de propósito: perto demais de `amazon`, que é
+      AWS. A chave de comparação reduz plural, não nome próprio, mas a confusão
+      seria de quem lê a lista e acrescentaria o errado um dia.
+    termos:
+      - paulo
+      - caetano
+      - taboao
+      - serra
+      - guarulhos
+      - osasco
+      - barueri
+      - campinas
+      - agudos
+      - manaus
+      - brasil
+      - brazil
+      - america
+      - latin
+      - north
+      - sul
+      - regiao

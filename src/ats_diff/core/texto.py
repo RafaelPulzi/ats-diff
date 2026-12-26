@@ -56,6 +56,16 @@ PALAVRAS_VAZIAS = frozenset(f"{_VAZIAS_PT} {_VAZIAS_EN}".split())
 PALAVRA = re.compile(r"[a-z0-9][a-z0-9+#./-]*")
 SO_LETRAS = re.compile(r"^[a-z]+$")
 TAMANHO_MINIMO = 2
+
+# Resto de URL (ADR 0007). O tokenizador aceita ponto e barra de propósito, para
+# não partir `node.js` nem `ci/cd` — e o preço era `www.linkedin.com/jobs/view/4503720793`
+# virar um termo. Ponto **e** barra na mesma palavra é o que separa um caso do
+# outro: `ci/cd` e `spark/pyspark` não têm ponto, `node.js` não tem barra.
+PROTOCOLOS = frozenset({"http", "https"})
+
+# Número puro (ADR 0007, questão Q5 do SPEC). `10500.00`, de "Salário: 10500.00",
+# virava lacuna. Aceita decimal e o sufixo de `100%` e `3+`.
+SO_NUMERO = re.compile(r"^[0-9]+([.,][0-9]+)*[+%]?$")
 # Questão Q2: duas ocorrências já indicam expressão deliberada numa vaga curta.
 REPETICOES_PARA_EXPRESSAO = 2
 TAMANHOS_DE_EXPRESSAO = (2, 3)
@@ -97,8 +107,20 @@ def palavras_cruas(texto: str) -> list[str]:
     return [
         palavra
         for palavra in limpas
-        if len(palavra) >= TAMANHO_MINIMO and palavra not in PALAVRAS_VAZIAS
+        if len(palavra) >= TAMANHO_MINIMO
+        and palavra not in PALAVRAS_VAZIAS
+        and not e_resto_de_url(palavra)
     ]
+
+
+def e_resto_de_url(palavra: str) -> bool:
+    """Um endereço que sobrou do texto da vaga, e nunca uma tecnologia (ADR 0007)."""
+    return palavra in PROTOCOLOS or ("." in palavra and "/" in palavra)
+
+
+def e_numero_puro(palavra: str) -> bool:
+    """Só dígitos, com decimal ou sufixo. `27001` é número puro; `s3` e `3d` não."""
+    return SO_NUMERO.match(palavra) is not None
 
 
 def palavras_de(texto: str, ruido: Ruido | None = None) -> list[str]:
@@ -114,6 +136,22 @@ def palavras_de(texto: str, ruido: Ruido | None = None) -> list[str]:
     return [palavra for palavra in palavras_cruas(texto) if not ruido.contem(chave(palavra))]
 
 
+def palavras_isoladas(texto: str, ruido: Ruido | None = None) -> list[str]:
+    """As palavras que viram termo **sozinhas**. Número puro fica de fora (ADR 0007).
+
+    A divergência entre esta função e `palavras_de` é a decisão da questão Q5, e
+    é toda a sutileza dela: `10500.00` não é competência de ninguém e não pode
+    ser lacuna, mas `27001` precisa continuar existindo para que `iso 27001` se
+    forme como expressão. Então o número sai da contagem de termo e permanece na
+    **sequência**, que é de onde `_janelas` tira a vizinhança.
+
+    Descartar o número na sequência também teria aproximado `iso` de qualquer
+    palavra que viesse depois do número, inventando uma expressão que o texto
+    não tem.
+    """
+    return [palavra for palavra in palavras_de(texto, ruido) if not e_numero_puro(palavra)]
+
+
 def palavras_descartadas(texto: str, ruido: Ruido) -> Counter[str]:
     """O que o ruído tirou, por chave — a janela de `termos --com-ruido`.
 
@@ -126,8 +164,12 @@ def palavras_descartadas(texto: str, ruido: Ruido) -> Counter[str]:
 
 
 def termos_de(texto: str, ruido: Ruido | None = None) -> list[str]:
-    """As chaves de comparação, em ordem de aparição (RF-02)."""
-    return [chave(palavra) for palavra in palavras_de(texto, ruido)]
+    """As chaves de comparação, em ordem de aparição (RF-02).
+
+    Sobre `palavras_isoladas`, e não sobre `palavras_de`: número puro não é termo
+    (ADR 0007). A expressão, que é montada em `_janelas`, continua vendo o número.
+    """
+    return [chave(palavra) for palavra in palavras_isoladas(texto, ruido)]
 
 
 def contar_termos(texto: str, ruido: Ruido | None = None) -> Counter[str]:
@@ -141,7 +183,7 @@ def formas_de(texto: str, ruido: Ruido | None = None) -> dict[str, str]:
     Sem isso, o relatório mandaria a pessoa procurar "kubernete" no currículo.
     """
     por_chave: dict[str, Counter[str]] = {}
-    for palavra in palavras_de(texto, ruido):
+    for palavra in palavras_isoladas(texto, ruido):
         por_chave.setdefault(chave(palavra), Counter())[palavra] += 1
     return {
         chave_do_termo: contagem.most_common(1)[0][0]

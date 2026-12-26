@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Código no vault | N5 · `02Medium` |
-| Versão | 1.1 — 2026-12-24 |
+| Versão | 1.2 — 2026-12-25 |
 | MVP | Fases 1 a 2 (comparação por termo + leitura de PDF e docx) |
 
 ## 1. Como a comparação funciona
@@ -69,13 +69,16 @@
 | RF-06 | `tests/test_cli.py` |
 | RF-07 … RF-09 | `tests/test_fases_seguintes.py` (pendente) |
 | RF-10, RF-11 | `tests/test_ruido.py`, `tests/test_cli.py` |
-| Calibração (critério de pronto da Fase 1) | `tests/test_calibracao.py` |
+| Calibração (critério de pronto da Fase 1) | `tests/test_calibracao.py`, com vaga sintética em português e em inglês |
+| Calibração contra arquivo real (opcional) | `tests/test_calibracao_real.py` |
 | RNF-01, RNF-02 | `tests/test_arquitetura.py` |
 
 ## 6. Questões decididas
 
-Todas as quatro questões originais foram fechadas na sessão de 2026-12-24, depois
-de calibrar contra duas vagas reais e um currículo real (ver ADR 0005).
+As quatro questões originais foram fechadas em 2026-12-24, depois de calibrar
+contra duas vagas reais e um currículo real (ADR 0005). As duas últimas foram
+fechadas em 2026-12-25, na calibração da Fase 2 contra três vagas do LinkedIn
+(adendo do ADR 0005 e ADR 0007).
 
 | Questão | Decisão |
 |---|---|
@@ -83,10 +86,10 @@ de calibrar contra duas vagas reais e um currículo real (ver ADR 0005).
 | **Q2** — repetições para virar expressão | Duas na vaga, uma no currículo. Assimetria deliberada: a vaga repete o que importa, o currículo menciona uma vez e isso já é evidência. |
 | **Q3** — importar lista pública de tecnologias? | Não. O valor do vocabulário não são os termos, é o motivo gravado em cada grupo (ADR 0001); lista importada chega sem motivo. |
 | **Q4** — cobertura em porcentagem distorce | Duas mudanças: ponderar por citação **e** tirar o ruído de anúncio do denominador. Era o ruído que afundava o número, não a fórmula. **ADR 0005**. |
+| **Q5** — número solto como termo | Não era preciso escolher entre `10500.00` e `27001`. O número sai da contagem de termo e **continua na sequência**, onde a expressão se forma: `iso 27001` sobrevive. **ADR 0007**. |
+| **Q6** — nome de empresa e topônimo | Categorias no `ruido.yaml` que crescem por vaga lida, com a regra de ouro de que nome que também é produto (`databricks`, `snowflake`, `amazon`) nunca entra. **ADR 0007**. |
 
 ### Em aberto
 
-1. **Q5** — Número solto como termo: a vaga diz "Salário: 10500.00" e `10500.00`
-   vira lacuna de prioridade baixa. Descartar todo termo puramente numérico
-   resolveria — mas tiraria o `27001` de "ISO 27001" e o `9001` de "ISO 9001",
-   deixando só `iso`. Vale o troco?
+Nenhuma. As questões abertas foram fechadas na calibração de 2026-12-25, contra
+o currículo real e três vagas do LinkedIn (ADR 0005 adendo, ADR 0007).

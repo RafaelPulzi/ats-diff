@@ -10,6 +10,7 @@ from ats_diff.core.texto import (
     palavras_cruas,
     palavras_de,
     palavras_descartadas,
+    palavras_isoladas,
     termos_de,
 )
 from ats_diff.core.vocabulario import Vocabulario
@@ -31,5 +32,6 @@ __all__ = [
     "palavras_cruas",
     "palavras_de",
     "palavras_descartadas",
+    "palavras_isoladas",
     "termos_de",
 ]

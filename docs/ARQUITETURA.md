@@ -55,3 +55,4 @@ Porque ele cresce a cada vaga lida, e cada grupo novo é uma decisão: "observab
 | [0004](adr/0004-sem-stemmer.md) | Plural por regra simples; a chave precisa ser consistente, não correta |
 | [0005](adr/0005-ruido-de-anuncio-versionado.md) | Ruído de anúncio em arquivo versionado, descartado na extração |
 | [0006](adr/0006-aviso-de-duas-colunas.md) | PDF de duas colunas: avisar sobre o limite, não reconstruir a ordem de leitura |
+| [0007](adr/0007-nome-proprio-numero-e-url.md) | Nome próprio, número e URL: onde a lista curada para e onde vira regra (fecha a Q5) |

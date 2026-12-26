@@ -99,3 +99,48 @@ def test_chave_e_exibicao_da_expressao_saem_da_mesma_varredura() -> None:
     texto = "delta lake e unity catalog; mais delta lake e unity catalog."
     formas = formas_de_expressao(texto)
     assert set(expressoes_frequentes(texto)) <= set(formas)
+
+
+# --- Resto de URL e número puro (ADR 0007) --------------------------------
+
+
+def test_endereco_de_url_nao_vira_termo() -> None:
+    """A vaga copiada de um site traz a URL junto, e ela não é competência."""
+    termos = termos_de("Veja em https://www.linkedin.com/jobs/view/4503720793 e candidate-se")
+    assert "https" not in termos
+    assert "www.linkedin.com/jobs/view/4503720793" not in termos
+
+
+def test_a_regra_de_url_nao_atropela_tecnologia_com_ponto_ou_barra() -> None:
+    """O caso que a regra precisa NÃO pegar, e por isso ela exige os dois sinais.
+
+    O tokenizador aceita ponto e barra de propósito, para não partir `node.js`
+    nem `ci/cd`. Uma regra sobre ponto **ou** barra apagaria metade do
+    vocabulário técnico; é a conjunção que separa endereço de tecnologia.
+    """
+    termos = termos_de("node.js, ci/cd, etl/elt, spark/pyspark, asp.net e c#")
+    assert {"node.js", "ci/cd", "etl/elt", "spark/pyspark", "asp.net", "c#"} <= set(termos)
+
+
+def test_numero_puro_nao_e_termo_sozinho() -> None:
+    """Questão Q5: `Salário: 10500.00` virava lacuna de prioridade baixa."""
+    termos = termos_de("Salario: 10500.00 por mes, 100% remoto, mais de 814 pessoas")
+    assert not {"10500.00", "100", "814"} & set(termos)
+
+
+def test_numero_continua_formando_expressao() -> None:
+    """A outra metade da decisão Q5, e a razão de ela não ser só um filtro.
+
+    Descartar todo número puro resolveria `10500.00` e levaria junto o `27001`
+    de "ISO 27001", deixando só `iso`. O número sai da contagem de termo e
+    **permanece na sequência**, que é de onde a expressão tira a vizinhança.
+    """
+    texto = "Certificacao ISO 27001. Auditoria ISO 27001. Controles da ISO 27001."
+    assert "iso 27001" in expressoes_frequentes(texto, minimo=2)
+    assert "27001" not in termos_de(texto)
+
+
+def test_numero_dentro_de_nome_de_tecnologia_continua_termo() -> None:
+    """`s3`, `ipv6` e `oauth2` têm dígito e não são número puro."""
+    termos = set(termos_de("Usamos s3, ipv6, oauth2 e python3"))
+    assert {"s3", "ipv6", "oauth2", "python3"} <= termos

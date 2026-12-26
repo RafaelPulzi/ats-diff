@@ -19,7 +19,8 @@ N05-ats-diff/
 │   │   ├── 0003-aponta-lacuna-nao-escreve-curriculo.md
 │   │   ├── 0004-sem-stemmer.md
 │   │   ├── 0005-ruido-de-anuncio-versionado.md
-│   │   └── 0006-aviso-de-duas-colunas.md
+│   │   ├── 0006-aviso-de-duas-colunas.md
+│   │   └── 0007-nome-proprio-numero-e-url.md
 │   ├── agents/
 │   │   ├── domain.md
 │   │   ├── issue-tracker.md
@@ -122,6 +123,7 @@ qual o vocabulário de triagem e onde mora o domínio. Gerado por
 | `0003-aponta-lacuna-nao-escreve-curriculo.md` | ADR 0003 — a ferramenta aponta a lacuna e para aí; não escreve currículo nem sugere termo como experiência. |
 | `0004-sem-stemmer.md` | ADR 0004 — a redução de plural fica na regra simples; a chave não precisa estar certa, precisa ser consistente. |
 | `0005-ruido-de-anuncio-versionado.md` | ADR 0005 — o ruído de anúncio sai na extração, a partir de arquivo versionado com motivo; é o que destravou a calibração da Fase 1. |
+| `0007-nome-proprio-numero-e-url.md` | ADR 0007 — número puro sai da contagem mas continua formando expressão; resto de URL sai na tokenização; nome de empresa e topônimo entram em categorias do `ruido.yaml` que nunca ficam completas. Fecha a questão Q5. |
 | `0006-aviso-de-duas-colunas.md` | ADR 0006 — PDF de duas colunas intercala as linhas e mata a expressão; a ferramenta avisa e segue, porque reconstruir a ordem de leitura por coordenada é outro projeto. |
 
 ### `src/ats_diff/`
