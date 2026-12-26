@@ -38,8 +38,16 @@ git init -b main && git add . && git commit -m "feat(core): normalização, term
 - [x] PDF de uma coluna: várias páginas na ordem, espaçamento irregular provado.
 - [x] Caminhos de erro de leitura: extração vazia, senha, formato trocado.
 - [x] Aviso de PDF em duas colunas, e a ADR que registra o limite (ADR 0006).
-- [ ] Teste de calibração opcional contra currículo real.
+- [x] Teste de calibração opcional contra currículo real (`ATS_DIFF_CALIBRACAO`).
 - [ ] **Tag `v1.0.0`** (MVP): README com os formatos aceitos e fase atual em dia.
+
+> [!caution] O que a calibração de 2026-12-25 encontrou
+> Contra o currículo real e três vagas do LinkedIn: **58,8%** na vaga Databricks
+> em português (saudável, nenhuma lacuna alta), **8,0%** na mesma vaga em
+> **inglês**, e **21,6%** numa vaga de Power BI com prosa institucional. O
+> `ruido.yaml` é quase todo em português, então vaga em inglês passa inteira —
+> é o ADR 0005 se repetindo em terreno que ele não cobriu. Fica para a v1.0.0
+> decidir; a Fase 2 registra a medição e não finge que está resolvido.
 
 > [!warning] O limite que a Fase 2 não conserta
 > PDF de **duas colunas** sai com as linhas das duas intercaladas. Termo de

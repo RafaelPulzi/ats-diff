@@ -51,6 +51,7 @@ N05-ats-diff/
 │   ├── conftest.py
 │   ├── test_arquitetura.py
 │   ├── test_calibracao.py
+│   ├── test_calibracao_real.py
 │   ├── test_cli.py
 │   ├── test_cobertura.py
 │   ├── test_colunas.py
@@ -167,6 +168,7 @@ Testes. O núcleo é testado com textos escritos na própria asserção (RNF-01,
 | `__init__.py` | Marca o pacote de testes para o pytest resolver os módulos irmãos. |
 | `conftest.py` | Define o marcador `pendente`, o vocabulário de referência dos testes e o ruído lido do arquivo real do repositório. |
 | `test_calibracao.py` | O critério de pronto da Fase 1: uma vaga sintética que imita vaga real prova que as lacunas de prioridade alta são tecnologia, e não verbo nem benefício (ADR 0005). |
+| `test_calibracao_real.py` | Calibração **opcional** contra currículo e vaga reais, apontados por `ATS_DIFF_CALIBRACAO`: pula inteiro sem a variável (RNF-03). Afirma invariantes, não números — cobertura depende de qual vaga está na pasta. |
 | `test_arquitetura.py` | Trava duas regras: núcleo sem I/O (RNF-01) e nenhum cliente HTTP no projeto (RNF-02, ADR 0002). |
 | `test_cli.py` | Especificação da CLI: `comparar` em tabela e JSON e `termos` (RF-06). |
 | `test_cobertura.py` | Especificação do relatório: cobertura, lacuna, prioridade e o efeito do vocabulário (RF-05, cenários C3 a C5). |
